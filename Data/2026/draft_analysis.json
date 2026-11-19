@@ -1,39 +1,39 @@
 {
   "season": 2026,
-  "through_week": 9,
+  "through_week": 10,
   "replacement": {
     "injuries_on": {
-      "QB": 12.2956,
-      "RB": 8.2375,
-      "WR": 9.1875,
-      "TE": 8.3125,
+      "QB": 11.8933,
+      "RB": 9.57,
+      "WR": 9.0,
+      "TE": 7.7,
       "K": 9.0,
-      "DEF": 5.375
+      "DEF": 5.7778
     },
     "injuries_off": {
-      "QB": 14.7675,
-      "RB": 10.4,
-      "WR": 10.7571,
-      "TE": 8.6429,
+      "QB": 13.944,
+      "RB": 10.6333,
+      "WR": 10.8556,
+      "TE": 8.5556,
       "K": 9.0,
-      "DEF": 5.375
+      "DEF": 5.7778
     }
   },
   "trendline": {
     "injuries_on": {
-      "a": 10.4723,
-      "b": 0.030561,
-      "c": -1.2146
+      "a": 12.3506,
+      "b": 0.066094,
+      "c": 0.0045
     },
     "injuries_off": {
-      "a": 10.0896,
-      "b": 0.02877,
-      "c": -1.5028
+      "a": 11.0727,
+      "b": 0.044595,
+      "c": -0.3719
     }
   },
   "trendline_std": {
-    "injuries_on": 4.9992,
-    "injuries_off": 4.3492
+    "injuries_on": 5.0028,
+    "injuries_off": 4.2521
   },
   "picks": [
     {
@@ -45,21 +45,23 @@
       "player_name": "Josh Allen",
       "position": "QB",
       "nfl_team": "BUF",
-      "total_pts": 204.18,
+      "total_pts": 227.52,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/z4qe7sEEXVyMrm0j1CeEww--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/30977.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 25.5225,
-        "fpor": 13.2269,
-        "trend_val": 8.9425,
-        "fpoe": 4.2844
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 25.28,
+        "fpor": 13.3867,
+        "trend_val": 11.5652,
+        "fpoe": 1.8215
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 25.5225,
-        "fpor": 10.755,
-        "trend_val": 8.3007,
-        "fpoe": 2.4543
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 25.28,
+        "fpor": 11.336,
+        "trend_val": 10.2179,
+        "fpoe": 1.1181
       }
     },
     {
@@ -71,21 +73,23 @@
       "player_name": "Jahmyr Gibbs",
       "position": "RB",
       "nfl_team": "DET",
-      "total_pts": 199.2,
+      "total_pts": 241.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/3Db3mVG6L8BChPBXjWMyCg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/40059.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 24.9,
-        "fpor": 16.6625,
-        "trend_val": 8.6368,
-        "fpoe": 8.0257
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 26.8778,
+        "fpor": 17.3078,
+        "trend_val": 10.8258,
+        "fpoe": 6.482
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 24.9,
-        "fpor": 14.5,
-        "trend_val": 8.0226,
-        "fpoe": 6.4774
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 26.8778,
+        "fpor": 16.2445,
+        "trend_val": 9.756,
+        "fpoe": 6.4885
       }
     },
     {
@@ -97,21 +101,23 @@
       "player_name": "Bijan Robinson",
       "position": "RB",
       "nfl_team": "ATL",
-      "total_pts": 170.5,
+      "total_pts": 186.2,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/V5nNwT6sRKYHH3N.NzXTlw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/40055.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 18.9444,
-        "fpor": 10.7069,
-        "trend_val": 8.3403,
-        "fpoe": 2.3666
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 18.62,
+        "fpor": 9.05,
+        "trend_val": 10.1337,
+        "fpoe": -1.0837
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 18.9444,
-        "fpor": 8.5444,
-        "trend_val": 7.7525,
-        "fpoe": 0.7919
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 18.62,
+        "fpor": 7.9867,
+        "trend_val": 9.3143,
+        "fpoe": -1.3276
       }
     },
     {
@@ -126,18 +132,20 @@
       "total_pts": 81.08,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/LlCKxy3ouhI2arFK1ZfnBw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/31002.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.0089,
-        "fpor": -3.2867,
-        "trend_val": 8.0527,
-        "fpoe": -11.3394
+        "games_played": 10,
+        "weeks_scored": 4,
+        "fppg": 8.108,
+        "fpor": -3.7853,
+        "trend_val": 9.4859,
+        "fpoe": -13.2712
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 4,
         "fppg": 16.216,
-        "fpor": 1.4485,
-        "trend_val": 7.49,
-        "fpoe": -6.0415
+        "fpor": 2.272,
+        "trend_val": 8.8918,
+        "fpoe": -6.6198
       }
     },
     {
@@ -149,21 +157,23 @@
       "player_name": "Drake Maye",
       "position": "QB",
       "nfl_team": "NE",
-      "total_pts": 185.18,
+      "total_pts": 188.2,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/3cTm93LmVVwV1Y1Wpli0KQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/40881.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 20.5756,
-        "fpor": 8.28,
-        "trend_val": 7.7737,
-        "fpoe": 0.5063
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 18.82,
+        "fpor": 6.9267,
+        "trend_val": 8.8795,
+        "fpoe": -1.9528
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 20.5756,
-        "fpor": 5.8081,
-        "trend_val": 7.235,
-        "fpoe": -1.4269
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 18.82,
+        "fpor": 4.876,
+        "trend_val": 8.4878,
+        "fpoe": -3.6118
       }
     },
     {
@@ -175,21 +185,23 @@
       "player_name": "Jaxon Smith-Njigba",
       "position": "WR",
       "nfl_team": "SEA",
-      "total_pts": 211.56,
+      "total_pts": 242.66,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/WH5iLZg9SOqbBd5cLeHEbw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08072026/40041.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 23.5067,
-        "fpor": 14.3192,
-        "trend_val": 7.5032,
-        "fpoe": 6.816
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 24.266,
+        "fpor": 15.266,
+        "trend_val": 8.3118,
+        "fpoe": 6.9542
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 23.5067,
-        "fpor": 12.7496,
-        "trend_val": 6.9872,
-        "fpoe": 5.7624
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 24.266,
+        "fpor": 13.4104,
+        "trend_val": 8.1013,
+        "fpoe": 5.3091
       }
     },
     {
@@ -201,21 +213,23 @@
       "player_name": "Christian McCaffrey",
       "position": "RB",
       "nfl_team": "SF",
-      "total_pts": 148.7,
+      "total_pts": 199.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/hidp2GbL3wMTfnQeMjwvnw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/30121.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.5875,
-        "fpor": 10.35,
-        "trend_val": 7.2408,
-        "fpoe": 3.1092
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 22.1111,
+        "fpor": 12.5411,
+        "trend_val": 7.7805,
+        "fpoe": 4.7606
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.5875,
-        "fpor": 8.1875,
-        "trend_val": 6.7464,
-        "fpoe": 1.4411
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 22.1111,
+        "fpor": 11.4778,
+        "trend_val": 7.7318,
+        "fpoe": 3.746
       }
     },
     {
@@ -227,21 +241,23 @@
       "player_name": "Ja'Marr Chase",
       "position": "WR",
       "nfl_team": "CIN",
-      "total_pts": 140.2,
+      "total_pts": 171.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/8DFQtQd4gJsvWGpzq0rbag--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/33393.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 17.525,
-        "fpor": 8.3375,
-        "trend_val": 6.9863,
-        "fpoe": 1.3512
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.0889,
+        "fpor": 10.0889,
+        "trend_val": 7.2832,
+        "fpoe": 2.8057
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 17.525,
-        "fpor": 6.7679,
-        "trend_val": 6.5124,
-        "fpoe": 0.2555
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.0889,
+        "fpor": 8.2333,
+        "trend_val": 7.3783,
+        "fpoe": 0.855
       }
     },
     {
@@ -256,18 +272,20 @@
       "total_pts": 142.6,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/ScG6X1txLlmgHXWOsHYFzg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/40168.2.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 15.8444,
-        "fpor": 6.6569,
-        "trend_val": 6.7395,
-        "fpoe": -0.0826
+        "games_played": 10,
+        "weeks_scored": 7,
+        "fppg": 14.26,
+        "fpor": 5.26,
+        "trend_val": 6.8177,
+        "fpoe": -1.5577
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 7,
         "fppg": 20.3714,
-        "fpor": 9.6143,
-        "trend_val": 6.2851,
-        "fpoe": 3.3292
+        "fpor": 9.5158,
+        "trend_val": 7.0403,
+        "fpoe": 2.4755
       }
     },
     {
@@ -279,21 +297,23 @@
       "player_name": "James Cook III",
       "position": "RB",
       "nfl_team": "BUF",
-      "total_pts": 147.4,
+      "total_pts": 173.1,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/phPvtlUh.MceOTZItKh_AA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08282024/34019.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.425,
-        "fpor": 10.1875,
-        "trend_val": 6.5001,
-        "fpoe": 3.6874
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.2333,
+        "fpor": 9.6633,
+        "trend_val": 6.3819,
+        "fpoe": 3.2814
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.425,
-        "fpor": 8.025,
-        "trend_val": 6.0643,
-        "fpoe": 1.9607
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.2333,
+        "fpor": 8.6,
+        "trend_val": 6.717,
+        "fpoe": 1.883
       }
     },
     {
@@ -305,21 +325,23 @@
       "player_name": "Jonathan Taylor",
       "position": "RB",
       "nfl_team": "IND",
-      "total_pts": 140.6,
+      "total_pts": 151.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/gdJl658WYcV.dR7omhnwcg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/32711.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 15.6222,
-        "fpor": 7.3847,
-        "trend_val": 6.2679,
-        "fpoe": 1.1168
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.19,
+        "fpor": 5.62,
+        "trend_val": 5.974,
+        "fpoe": -0.354
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 15.6222,
-        "fpor": 5.2222,
-        "trend_val": 5.8497,
-        "fpoe": -0.6275
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.19,
+        "fpor": 4.5567,
+        "trend_val": 6.4078,
+        "fpoe": -1.8511
       }
     },
     {
@@ -331,21 +353,23 @@
       "player_name": "Joe Burrow",
       "position": "QB",
       "nfl_team": "CIN",
-      "total_pts": 205.14,
+      "total_pts": 240.3,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/VnU.xoV9ZxUJeMYKyjssZg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/32671.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 25.6425,
-        "fpor": 13.3469,
-        "trend_val": 6.0427,
-        "fpoe": 7.3042
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 26.7,
+        "fpor": 14.8067,
+        "trend_val": 5.5922,
+        "fpoe": 9.2145
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 25.6425,
-        "fpor": 10.875,
-        "trend_val": 5.6411,
-        "fpoe": 5.2339
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 26.7,
+        "fpor": 12.756,
+        "trend_val": 6.1121,
+        "fpoe": 6.6439
       }
     },
     {
@@ -360,18 +384,20 @@
       "total_pts": 21.1,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xk1xwio0bryfxo1ylweu",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 2.6375,
-        "fpor": -5.6,
-        "trend_val": 5.8242,
-        "fpoe": -11.4242
+        "games_played": 9,
+        "weeks_scored": 3,
+        "fppg": 2.3444,
+        "fpor": -7.2256,
+        "trend_val": 5.2349,
+        "fpoe": -12.4605
       },
       "injuries_off": {
         "games_played": 3,
+        "weeks_scored": 3,
         "fppg": 7.0333,
-        "fpor": -3.3667,
-        "trend_val": 5.4385,
-        "fpoe": -8.8052
+        "fpor": -3.6,
+        "trend_val": 5.8293,
+        "fpoe": -9.4293
       }
     },
     {
@@ -383,21 +409,23 @@
       "player_name": "Amon-Ra St. Brown",
       "position": "WR",
       "nfl_team": "DET",
-      "total_pts": 130.1,
+      "total_pts": 155.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/LQZl1Mo7u0KUzLXU9RSw2g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/07312025/33500.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 16.2625,
-        "fpor": 7.075,
-        "trend_val": 5.6124,
-        "fpoe": 1.4626
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 17.3222,
+        "fpor": 8.3222,
+        "trend_val": 4.9004,
+        "fpoe": 3.4218
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 16.2625,
-        "fpor": 5.5054,
-        "trend_val": 5.2417,
-        "fpoe": 0.2637
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 17.3222,
+        "fpor": 6.4666,
+        "trend_val": 5.5589,
+        "fpoe": 0.9077
       }
     },
     {
@@ -409,21 +437,23 @@
       "player_name": "Jayden Daniels",
       "position": "QB",
       "nfl_team": "WAS",
-      "total_pts": 117.2,
+      "total_pts": 137.96,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/CQnydoRKTgjiOU.ERkugfQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252026/40896.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 14.65,
-        "fpor": 2.3544,
-        "trend_val": 5.4069,
-        "fpoe": -3.0525
+        "games_played": 9,
+        "weeks_scored": 7,
+        "fppg": 15.3289,
+        "fpor": 3.4356,
+        "trend_val": 4.5872,
+        "fpoe": -1.1516
       },
       "injuries_off": {
-        "games_played": 6,
-        "fppg": 19.5333,
-        "fpor": 4.7658,
-        "trend_val": 5.0504,
-        "fpoe": -0.2846
+        "games_played": 7,
+        "weeks_scored": 7,
+        "fppg": 19.7086,
+        "fpor": 5.7646,
+        "trend_val": 5.3002,
+        "fpoe": 0.4644
       }
     },
     {
@@ -438,18 +468,20 @@
       "total_pts": 27.4,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/n6uymxssgiicjmxkzxoc",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 3.425,
-        "fpor": -8.8706,
-        "trend_val": 5.2076,
-        "fpoe": -14.0782
+        "games_played": 9,
+        "weeks_scored": 2,
+        "fppg": 3.0444,
+        "fpor": -8.8489,
+        "trend_val": 4.2941,
+        "fpoe": -13.143
       },
       "injuries_off": {
         "games_played": 2,
+        "weeks_scored": 2,
         "fppg": 13.7,
-        "fpor": -1.0675,
-        "trend_val": 4.8646,
-        "fpoe": -5.9321
+        "fpor": -0.244,
+        "trend_val": 5.0528,
+        "fpoe": -5.2968
       }
     },
     {
@@ -465,17 +497,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/VXOmjaMBllUqGug6vTs48A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/30972.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 7,
         "fppg": 6.1333,
-        "fpor": -2.1042,
-        "trend_val": 5.0143,
-        "fpoe": -7.1185
+        "fpor": -3.4367,
+        "trend_val": 4.0198,
+        "fpoe": -7.4565
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 7,
         "fppg": 7.8857,
-        "fpor": -2.5143,
-        "trend_val": 4.684,
-        "fpoe": -7.1983
+        "fpor": -2.7476,
+        "trend_val": 4.8162,
+        "fpoe": -7.5638
       }
     },
     {
@@ -487,21 +521,23 @@
       "player_name": "Justin Jefferson",
       "position": "WR",
       "nfl_team": "MIN",
-      "total_pts": 79.7,
+      "total_pts": 91.6,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/JF1Q3UluAPM6YajgyY.MjA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/32692.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.9625,
-        "fpor": 0.775,
-        "trend_val": 4.8268,
-        "fpoe": -4.0518
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 10.1778,
+        "fpor": 1.1778,
+        "trend_val": 3.763,
+        "fpoe": -2.5852
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 11.3857,
-        "fpor": 0.6286,
-        "trend_val": 4.5085,
-        "fpoe": -3.8799
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 11.45,
+        "fpor": 0.5944,
+        "trend_val": 4.5899,
+        "fpoe": -3.9955
       }
     },
     {
@@ -513,21 +549,23 @@
       "player_name": "Derrick Henry",
       "position": "RB",
       "nfl_team": "BAL",
-      "total_pts": 138.28,
+      "total_pts": 154.78,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/OwHwpsZEkLgy3PwDzhfnAQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/29279.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 15.3644,
-        "fpor": 7.1269,
-        "trend_val": 4.645,
-        "fpoe": 2.4819
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.478,
+        "fpor": 5.908,
+        "trend_val": 3.5226,
+        "fpoe": 2.3854
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 15.3644,
-        "fpor": 4.9644,
-        "trend_val": 4.338,
-        "fpoe": 0.6264
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.478,
+        "fpor": 4.8447,
+        "trend_val": 4.3735,
+        "fpoe": 0.4712
       }
     },
     {
@@ -539,21 +577,23 @@
       "player_name": "CeeDee Lamb",
       "position": "WR",
       "nfl_team": "DAL",
-      "total_pts": 175.8,
+      "total_pts": 192.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/sBp9juMSUtYIa4b6zogEcw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/32687.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 19.5333,
-        "fpor": 10.3458,
-        "trend_val": 4.4686,
-        "fpoe": 5.8772
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 19.25,
+        "fpor": 10.25,
+        "trend_val": 3.2976,
+        "fpoe": 6.9524
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 19.5333,
-        "fpor": 8.7762,
-        "trend_val": 4.1724,
-        "fpoe": 4.6038
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 19.25,
+        "fpor": 8.3944,
+        "trend_val": 4.1665,
+        "fpoe": 4.2279
       }
     },
     {
@@ -569,17 +609,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/rxsu3cY0VkambYSUhFcSwA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/32723.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 5,
         "fppg": 9.1133,
-        "fpor": -3.1823,
-        "trend_val": 4.2975,
-        "fpoe": -7.4798
+        "fpor": -2.78,
+        "trend_val": 3.087,
+        "fpoe": -5.867
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 5,
         "fppg": 16.404,
-        "fpor": 1.6365,
-        "trend_val": 4.0114,
-        "fpoe": -2.3749
+        "fpor": 2.46,
+        "trend_val": 3.9686,
+        "fpoe": -1.5086
       }
     },
     {
@@ -591,21 +633,23 @@
       "player_name": "Chase Brown",
       "position": "RB",
       "nfl_team": "CIN",
-      "total_pts": 81.9,
+      "total_pts": 106.2,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/ybmXLgb43ePXwalSnaelLw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/40196.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 10.2375,
-        "fpor": 2.0,
-        "trend_val": 4.1316,
-        "fpoe": -2.1316
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.8,
+        "fpor": 2.23,
+        "trend_val": 2.8898,
+        "fpoe": -0.6598
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 10.2375,
-        "fpor": -0.1625,
-        "trend_val": 3.8551,
-        "fpoe": -4.0176
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.8,
+        "fpor": 1.1667,
+        "trend_val": 3.7793,
+        "fpoe": -2.6126
       }
     },
     {
@@ -621,17 +665,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/bfYvPX2QyI.HTH.3UabvKg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08012025/40900.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 6,
         "fppg": 12.5933,
-        "fpor": 0.2977,
-        "trend_val": 3.9707,
-        "fpoe": -3.673
+        "fpor": 0.7,
+        "trend_val": 2.7053,
+        "fpoe": -2.0053
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 18.89,
-        "fpor": 4.1225,
-        "trend_val": 3.7031,
-        "fpoe": 0.4194
+        "fpor": 4.946,
+        "trend_val": 3.5982,
+        "fpoe": 1.3478
       }
     },
     {
@@ -646,18 +692,20 @@
       "total_pts": 192.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/J19j1xe4AIAERekP6cF8xQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/33996.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 24.05,
-        "fpor": 15.8125,
-        "trend_val": 3.8146,
-        "fpoe": 11.9979
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 21.3778,
+        "fpor": 11.8078,
+        "trend_val": 2.5326,
+        "fpoe": 9.2752
       },
       "injuries_off": {
         "games_played": 8,
+        "weeks_scored": 8,
         "fppg": 24.05,
-        "fpor": 13.65,
-        "trend_val": 3.5555,
-        "fpoe": 10.0945
+        "fpor": 13.4167,
+        "trend_val": 3.4251,
+        "fpoe": 9.9916
       }
     },
     {
@@ -669,21 +717,23 @@
       "player_name": "Nico Collins",
       "position": "WR",
       "nfl_team": "HOU",
-      "total_pts": 78.6,
+      "total_pts": 98.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/XaIf3oUtj4rr.CpsGxqvDg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/33477.2.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.825,
-        "fpor": 0.6375,
-        "trend_val": 3.6633,
-        "fpoe": -3.0258
+        "games_played": 9,
+        "weeks_scored": 7,
+        "fppg": 10.9444,
+        "fpor": 1.9444,
+        "trend_val": 2.3709,
+        "fpoe": -0.4265
       },
       "injuries_off": {
-        "games_played": 6,
-        "fppg": 13.1,
-        "fpor": 2.3429,
-        "trend_val": 3.412,
-        "fpoe": -1.0691
+        "games_played": 7,
+        "weeks_scored": 7,
+        "fppg": 14.0714,
+        "fpor": 3.2158,
+        "trend_val": 3.2595,
+        "fpoe": -0.0437
       }
     },
     {
@@ -695,21 +745,23 @@
       "player_name": "Drake London",
       "position": "WR",
       "nfl_team": "ATL",
-      "total_pts": 102.6,
+      "total_pts": 117.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/vFbuoZ42dGVpV5gz3aWkBQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/33963.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 11.4,
-        "fpor": 2.2125,
-        "trend_val": 3.5165,
-        "fpoe": -1.304
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.75,
+        "fpor": 2.75,
+        "trend_val": 2.2195,
+        "fpoe": 0.5305
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 11.4,
-        "fpor": 0.6429,
-        "trend_val": 3.2726,
-        "fpoe": -2.6297
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.75,
+        "fpor": 0.8944,
+        "trend_val": 3.1011,
+        "fpoe": -2.2067
       }
     },
     {
@@ -721,21 +773,23 @@
       "player_name": "Justin Herbert",
       "position": "QB",
       "nfl_team": "LAC",
-      "total_pts": 81.64,
+      "total_pts": 97.9,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jnkspnntgebegzp4ghve",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 10.205,
-        "fpor": -2.0906,
-        "trend_val": 3.3741,
-        "fpoe": -5.4647
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8778,
+        "fpor": -1.0155,
+        "trend_val": 2.0779,
+        "fpoe": -3.0934
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 10.205,
-        "fpor": -4.5625,
-        "trend_val": 3.1372,
-        "fpoe": -7.6997
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8778,
+        "fpor": -3.0662,
+        "trend_val": 2.9496,
+        "fpoe": -6.0158
       }
     },
     {
@@ -747,21 +801,23 @@
       "player_name": "Omarion Hampton",
       "position": "RB",
       "nfl_team": "LAC",
-      "total_pts": 62.7,
+      "total_pts": 80.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lf2jxvxnbexlinoydbej",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 7.8375,
-        "fpor": -0.4,
-        "trend_val": 3.2359,
-        "fpoe": -3.6359
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.9667,
+        "fpor": -0.6033,
+        "trend_val": 1.9452,
+        "fpoe": -2.5485
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 7.8375,
-        "fpor": -2.5625,
-        "trend_val": 3.0056,
-        "fpoe": -5.5681
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.9667,
+        "fpor": -1.6666,
+        "trend_val": 2.8047,
+        "fpoe": -4.4713
       }
     },
     {
@@ -773,21 +829,23 @@
       "player_name": "Ashton Jeanty",
       "position": "RB",
       "nfl_team": "LV",
-      "total_pts": 119.3,
+      "total_pts": 127.7,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/k2bG2c3Hj.AqkE8fsH7VQw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/07282025/41791.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 13.2556,
-        "fpor": 5.0181,
-        "trend_val": 3.102,
-        "fpoe": 1.9161
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 12.77,
+        "fpor": 3.2,
+        "trend_val": 1.8211,
+        "fpoe": 1.3789
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 13.2556,
-        "fpor": 2.8556,
-        "trend_val": 2.8778,
-        "fpoe": -0.0222
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 12.77,
+        "fpor": 2.1367,
+        "trend_val": 2.6662,
+        "fpoe": -0.5295
       }
     },
     {
@@ -799,21 +857,23 @@
       "player_name": "Kyren Williams",
       "position": "RB",
       "nfl_team": "LAR",
-      "total_pts": 141.1,
+      "total_pts": 145.3,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/4Zm8cAtYPpfXJusJwXTSQg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252025/34120.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 15.6778,
-        "fpor": 7.4403,
-        "trend_val": 2.9721,
-        "fpoe": 4.4682
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 14.53,
+        "fpor": 4.96,
+        "trend_val": 1.7049,
+        "fpoe": 3.2551
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 15.6778,
-        "fpor": 5.2778,
-        "trend_val": 2.7535,
-        "fpoe": 2.5243
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 14.53,
+        "fpor": 3.8967,
+        "trend_val": 2.5337,
+        "fpoe": 1.363
       }
     },
     {
@@ -825,21 +885,23 @@
       "player_name": "Malik Nabers",
       "position": "WR",
       "nfl_team": "NYG",
-      "total_pts": 108.3,
+      "total_pts": 113.2,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/Df0fqJ37.bWIf7UIcdW35g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/09092025/40899.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 13.5375,
-        "fpor": 4.35,
-        "trend_val": 2.846,
-        "fpoe": 1.504
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 12.5778,
+        "fpor": 3.5778,
+        "trend_val": 1.5962,
+        "fpoe": 1.9816
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 13.5375,
-        "fpor": 2.7804,
-        "trend_val": 2.6328,
-        "fpoe": 0.1476
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 12.5778,
+        "fpor": 1.7222,
+        "trend_val": 2.407,
+        "fpoe": -0.6848
       }
     },
     {
@@ -851,21 +913,23 @@
       "player_name": "A.J. Brown",
       "position": "WR",
       "nfl_team": "NE",
-      "total_pts": 14.6,
+      "total_pts": 18.3,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qfhvjyssf0lwsh0kienp",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 1.6222,
-        "fpor": -7.5653,
-        "trend_val": 2.7238,
-        "fpoe": -10.2891
+        "games_played": 10,
+        "weeks_scored": 4,
+        "fppg": 1.83,
+        "fpor": -7.17,
+        "trend_val": 1.4944,
+        "fpoe": -8.6644
       },
       "injuries_off": {
-        "games_played": 3,
-        "fppg": 4.8667,
-        "fpor": -5.8904,
-        "trend_val": 2.5155,
-        "fpoe": -8.4059
+        "games_played": 4,
+        "weeks_scored": 4,
+        "fppg": 4.575,
+        "fpor": -6.2806,
+        "trend_val": 2.2858,
+        "fpoe": -8.5664
       }
     },
     {
@@ -880,18 +944,20 @@
       "total_pts": 47.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/SF3YXcxMZ_izNcxZVQQdtw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08052026/42625.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 5.3222,
-        "fpor": -2.9153,
-        "trend_val": 2.6053,
-        "fpoe": -5.5206
+        "games_played": 10,
+        "weeks_scored": 6,
+        "fppg": 4.79,
+        "fpor": -4.78,
+        "trend_val": 1.3991,
+        "fpoe": -6.1791
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 7.9833,
-        "fpor": -2.4167,
-        "trend_val": 2.4016,
-        "fpoe": -4.8183
+        "fpor": -2.65,
+        "trend_val": 2.1698,
+        "fpoe": -4.8198
       }
     },
     {
@@ -903,21 +969,23 @@
       "player_name": "Patrick Mahomes",
       "position": "QB",
       "nfl_team": "KC",
-      "total_pts": 144.98,
+      "total_pts": 182.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/.W3ZQBDoQG_ZvIlbaJbUqg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/30123.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.1225,
-        "fpor": 5.8269,
-        "trend_val": 2.4903,
-        "fpoe": 3.3366
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 20.2667,
+        "fpor": 8.3734,
+        "trend_val": 1.3099,
+        "fpoe": 7.0635
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.1225,
-        "fpor": 3.355,
-        "trend_val": 2.2908,
-        "fpoe": 1.0642
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 20.2667,
+        "fpor": 6.3227,
+        "trend_val": 2.059,
+        "fpoe": 4.2637
       }
     },
     {
@@ -929,21 +997,23 @@
       "player_name": "George Pickens",
       "position": "WR",
       "nfl_team": "DAL",
-      "total_pts": 85.8,
+      "total_pts": 124.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/tL4TO41aAirHrtd5rFiVBg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08072025/34007.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.5333,
-        "fpor": 0.3458,
-        "trend_val": 2.3788,
-        "fpoe": -2.033
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 12.48,
+        "fpor": 3.48,
+        "trend_val": 1.2264,
+        "fpoe": 2.2536
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 10.725,
-        "fpor": -0.0321,
-        "trend_val": 2.1832,
-        "fpoe": -2.2153
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.8667,
+        "fpor": 3.0111,
+        "trend_val": 1.953,
+        "fpoe": 1.0581
       }
     },
     {
@@ -959,17 +1029,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/LraqgG.r4S.LNyMAd6RSnQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/33394.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 7.5556,
-        "fpor": -1.6319,
-        "trend_val": 2.2706,
-        "fpoe": -3.9025
+        "fpor": -1.4444,
+        "trend_val": 1.1483,
+        "fpoe": -2.5927
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 7.5556,
-        "fpor": -3.2015,
-        "trend_val": 2.0787,
-        "fpoe": -5.2802
+        "fpor": -3.3,
+        "trend_val": 1.8516,
+        "fpoe": -5.1516
       }
     },
     {
@@ -981,21 +1053,23 @@
       "player_name": "Tee Higgins",
       "position": "WR",
       "nfl_team": "CIN",
-      "total_pts": 140.8,
+      "total_pts": 149.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/tnaQRYhrRk4F6NEhfyierg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/32703.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 17.6,
-        "fpor": 8.4125,
-        "trend_val": 2.1657,
-        "fpoe": 6.2468
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 16.6556,
+        "fpor": 7.6556,
+        "trend_val": 1.0751,
+        "fpoe": 6.5805
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 17.6,
-        "fpor": 6.8429,
-        "trend_val": 1.9771,
-        "fpoe": 4.8658
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 16.6556,
+        "fpor": 5.8,
+        "trend_val": 1.7546,
+        "fpoe": 4.0454
       }
     },
     {
@@ -1007,21 +1081,23 @@
       "player_name": "Breece Hall",
       "position": "RB",
       "nfl_team": "NYJ",
-      "total_pts": 48.7,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/hHpTYsLBJEJYOLfU1Fer1Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/33991.1.png",
+      "total_pts": 61.5,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i01xtqbfajfq68lb6orh",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 5.4111,
-        "fpor": -2.8264,
-        "trend_val": 2.064,
-        "fpoe": -4.8904
+        "games_played": 10,
+        "weeks_scored": 5,
+        "fppg": 6.15,
+        "fpor": -3.42,
+        "trend_val": 1.0066,
+        "fpoe": -4.4266
       },
       "injuries_off": {
-        "games_played": 4,
-        "fppg": 12.175,
-        "fpor": 1.775,
-        "trend_val": 1.8784,
-        "fpoe": -0.1034
+        "games_played": 5,
+        "weeks_scored": 5,
+        "fppg": 12.3,
+        "fpor": 1.6667,
+        "trend_val": 1.6618,
+        "fpoe": 0.0049
       }
     },
     {
@@ -1033,21 +1109,23 @@
       "player_name": "Rashee Rice",
       "position": "WR",
       "nfl_team": "KC",
-      "total_pts": 53.7,
+      "total_pts": 64.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/qY36psYIl_c63byOJeu4Rg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/40084.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 6.7125,
-        "fpor": -2.475,
-        "trend_val": 1.9653,
-        "fpoe": -4.4403
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 7.1556,
+        "fpor": -1.8444,
+        "trend_val": 0.9425,
+        "fpoe": -2.7869
       },
       "injuries_off": {
-        "games_played": 5,
-        "fppg": 10.74,
-        "fpor": -0.0171,
-        "trend_val": 1.7826,
-        "fpoe": -1.7997
+        "games_played": 6,
+        "weeks_scored": 6,
+        "fppg": 10.7333,
+        "fpor": -0.1223,
+        "trend_val": 1.5731,
+        "fpoe": -1.6954
       }
     },
     {
@@ -1059,21 +1137,23 @@
       "player_name": "Trey McBride",
       "position": "TE",
       "nfl_team": "ARI",
-      "total_pts": 127.3,
+      "total_pts": 133.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/QX9EaUKzZi_04dPcWOdP7A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08052026/34010.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 14.1444,
-        "fpor": 5.8319,
-        "trend_val": 1.8696,
-        "fpoe": 3.9623
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 13.35,
+        "fpor": 5.65,
+        "trend_val": 0.8825,
+        "fpoe": 4.7675
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 14.1444,
-        "fpor": 5.5015,
-        "trend_val": 1.6894,
-        "fpoe": 3.8121
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 13.35,
+        "fpor": 4.7944,
+        "trend_val": 1.4883,
+        "fpoe": 3.3061
       }
     },
     {
@@ -1085,21 +1165,23 @@
       "player_name": "Dak Prescott",
       "position": "QB",
       "nfl_team": "DAL",
-      "total_pts": 171.44,
+      "total_pts": 206.86,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/7qieJGO_VZyuf0v74QNeEg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/29369.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 19.0489,
-        "fpor": 6.7533,
-        "trend_val": 1.7768,
-        "fpoe": 4.9765
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 20.686,
+        "fpor": 8.7927,
+        "trend_val": 0.8264,
+        "fpoe": 7.9663
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 19.0489,
-        "fpor": 4.2814,
-        "trend_val": 1.5989,
-        "fpoe": 2.6825
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 20.686,
+        "fpor": 6.742,
+        "trend_val": 1.4072,
+        "fpoe": 5.3348
       }
     },
     {
@@ -1111,21 +1193,23 @@
       "player_name": "Javonte Williams",
       "position": "RB",
       "nfl_team": "DAL",
-      "total_pts": 150.6,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/DL1fPcbDhk5P_YDOYfDTZw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/33423.1.png",
+      "total_pts": 157.8,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xvwroirev2kie6oiphtz",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 16.7333,
-        "fpor": 8.4958,
-        "trend_val": 1.6867,
-        "fpoe": 6.8091
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.78,
+        "fpor": 6.21,
+        "trend_val": 0.7738,
+        "fpoe": 5.4362
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 16.7333,
-        "fpor": 6.3333,
-        "trend_val": 1.5109,
-        "fpoe": 4.8224
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 15.78,
+        "fpor": 5.1467,
+        "trend_val": 1.3296,
+        "fpoe": 3.8171
       }
     },
     {
@@ -1140,18 +1224,20 @@
       "total_pts": 43.1,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/q2sk7yforrkiusvruo1o",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.3875,
-        "fpor": -3.8,
-        "trend_val": 1.5994,
-        "fpoe": -5.3994
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 4.7889,
+        "fpor": -4.2111,
+        "trend_val": 0.7246,
+        "fpoe": -4.9357
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 5,
         "fppg": 7.1833,
-        "fpor": -3.5738,
-        "trend_val": 1.4254,
-        "fpoe": -4.9992
+        "fpor": -3.6723,
+        "trend_val": 1.2554,
+        "fpoe": -4.9277
       }
     },
     {
@@ -1167,17 +1253,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/k724kq3hyv7jc0y9s03x",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 4,
         "fppg": 6.3333,
-        "fpor": -2.8542,
-        "trend_val": 1.5147,
-        "fpoe": -4.3689
+        "fpor": -2.6667,
+        "trend_val": 0.6786,
+        "fpoe": -3.3453
       },
       "injuries_off": {
         "games_played": 4,
+        "weeks_scored": 4,
         "fppg": 14.25,
-        "fpor": 3.4929,
-        "trend_val": 1.3424,
-        "fpoe": 2.1505
+        "fpor": 3.3944,
+        "trend_val": 1.1844,
+        "fpoe": 2.21
       }
     },
     {
@@ -1189,21 +1277,23 @@
       "player_name": "Brock Bowers",
       "position": "TE",
       "nfl_team": "LV",
-      "total_pts": 125.0,
+      "total_pts": 127.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/2BDzPCSW.w29RpeJ.Sw.bw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/40878.2.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 13.8889,
-        "fpor": 5.5764,
-        "trend_val": 1.4326,
-        "fpoe": 4.1438
+        "games_played": 10,
+        "weeks_scored": 8,
+        "fppg": 12.78,
+        "fpor": 5.08,
+        "trend_val": 0.6355,
+        "fpoe": 4.4445
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 17.8571,
-        "fpor": 9.2142,
-        "trend_val": 1.2617,
-        "fpoe": 7.9525
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 15.975,
+        "fpor": 7.4194,
+        "trend_val": 1.1165,
+        "fpoe": 6.3029
       }
     },
     {
@@ -1215,21 +1305,23 @@
       "player_name": "Zay Flowers",
       "position": "WR",
       "nfl_team": "BAL",
-      "total_pts": 114.0,
+      "total_pts": 122.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/xxTmCvgTcZ_kNWR4QFRqSw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/40039.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 12.6667,
-        "fpor": 3.4792,
-        "trend_val": 1.3529,
-        "fpoe": 2.1263
+        "games_played": 10,
+        "weeks_scored": 8,
+        "fppg": 12.24,
+        "fpor": 3.24,
+        "trend_val": 0.5951,
+        "fpoe": 2.6449
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 14.25,
-        "fpor": 3.4929,
-        "trend_val": 1.1833,
-        "fpoe": 2.3096
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 13.6,
+        "fpor": 2.7444,
+        "trend_val": 1.0516,
+        "fpoe": 1.6928
       }
     },
     {
@@ -1241,21 +1333,23 @@
       "player_name": "Travis Etienne Jr.",
       "position": "RB",
       "nfl_team": "NO",
-      "total_pts": 25.4,
+      "total_pts": 30.3,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pwko5dybmjie8qqo4qz2",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 3.175,
-        "fpor": -5.0625,
-        "trend_val": 1.2756,
-        "fpoe": -6.3381
+        "games_played": 9,
+        "weeks_scored": 4,
+        "fppg": 3.3667,
+        "fpor": -6.2033,
+        "trend_val": 0.5573,
+        "fpoe": -6.7606
       },
       "injuries_off": {
-        "games_played": 3,
-        "fppg": 8.4667,
-        "fpor": -1.9333,
-        "trend_val": 1.1071,
-        "fpoe": -3.0404
+        "games_played": 4,
+        "weeks_scored": 4,
+        "fppg": 7.575,
+        "fpor": -3.0583,
+        "trend_val": 0.9895,
+        "fpoe": -4.0478
       }
     },
     {
@@ -1271,17 +1365,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zvo9xatffmqn9lnukpgk",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 14.8667,
-        "fpor": 2.5711,
-        "trend_val": 1.2007,
-        "fpoe": 1.3704
+        "fpor": 2.9734,
+        "trend_val": 0.522,
+        "fpoe": 2.4514
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 14.8667,
-        "fpor": 0.0992,
-        "trend_val": 1.0331,
-        "fpoe": -0.9339
+        "fpor": 0.9227,
+        "trend_val": 0.9301,
+        "fpoe": -0.0074
       }
     },
     {
@@ -1293,21 +1389,23 @@
       "player_name": "Cam Skattebo",
       "position": "RB",
       "nfl_team": "NYG",
-      "total_pts": 65.9,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/5C0WxNfiXvtIcIHk86i4EA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08202026/41922.1.png",
+      "total_pts": 91.6,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hlggiqdfvj1f4kntkafr",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 8.2375,
-        "fpor": 0.0,
-        "trend_val": 1.128,
-        "fpoe": -1.128
+        "games_played": 9,
+        "weeks_scored": 7,
+        "fppg": 10.1778,
+        "fpor": 0.6078,
+        "trend_val": 0.4889,
+        "fpoe": 0.1189
       },
       "injuries_off": {
-        "games_played": 6,
-        "fppg": 10.9833,
-        "fpor": 0.5833,
-        "trend_val": 0.9612,
-        "fpoe": -0.3779
+        "games_played": 7,
+        "weeks_scored": 7,
+        "fppg": 13.0857,
+        "fpor": 2.4524,
+        "trend_val": 0.8733,
+        "fpoe": 1.5791
       }
     },
     {
@@ -1319,21 +1417,23 @@
       "player_name": "Trevor Lawrence",
       "position": "QB",
       "nfl_team": "JAX",
-      "total_pts": 151.18,
+      "total_pts": 178.96,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/pdL0oUN6aHME_5HpUxmz_A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08182026/33389.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.8975,
-        "fpor": 6.6019,
-        "trend_val": 1.0575,
-        "fpoe": 5.5444
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.8844,
+        "fpor": 7.9911,
+        "trend_val": 0.4579,
+        "fpoe": 7.5332
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.8975,
-        "fpor": 4.13,
-        "trend_val": 0.8913,
-        "fpoe": 3.2387
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.8844,
+        "fpor": 5.9404,
+        "trend_val": 0.819,
+        "fpoe": 5.1214
       }
     },
     {
@@ -1345,21 +1445,23 @@
       "player_name": "Chris Olave",
       "position": "WR",
       "nfl_team": "NO",
-      "total_pts": 117.4,
+      "total_pts": 121.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/LU_EjbVkQPNC7pNEvkf6PA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08202026/33966.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 14.675,
-        "fpor": 5.4875,
-        "trend_val": 0.9891,
-        "fpoe": 4.4984
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.5444,
+        "fpor": 4.5444,
+        "trend_val": 0.4289,
+        "fpoe": 4.1155
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 14.675,
-        "fpor": 3.9179,
-        "trend_val": 0.8234,
-        "fpoe": 3.0945
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.5444,
+        "fpor": 2.6888,
+        "trend_val": 0.7671,
+        "fpoe": 1.9217
       }
     },
     {
@@ -1375,17 +1477,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/UEDVsA6XOLm0yRT1kxN65Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/32705.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 15.8667,
-        "fpor": 7.6292,
-        "trend_val": 0.9227,
-        "fpoe": 6.7065
+        "fpor": 6.2967,
+        "trend_val": 0.4018,
+        "fpoe": 5.8949
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 15.8667,
-        "fpor": 5.4667,
-        "trend_val": 0.7574,
-        "fpoe": 4.7093
+        "fpor": 5.2334,
+        "trend_val": 0.7174,
+        "fpoe": 4.516
       }
     },
     {
@@ -1397,21 +1501,23 @@
       "player_name": "Quinshon Judkins",
       "position": "RB",
       "nfl_team": "CLE",
-      "total_pts": 81.1,
+      "total_pts": 95.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ojtce2im0wp2ltyel0vc",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.0111,
-        "fpor": 0.7736,
-        "trend_val": 0.8584,
-        "fpoe": -0.0848
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 9.57,
+        "fpor": 0.0,
+        "trend_val": 0.3763,
+        "fpoe": -0.3763
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 10.1375,
-        "fpor": -0.2625,
-        "trend_val": 0.6933,
-        "fpoe": -0.9558
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.6333,
+        "fpor": 0.0,
+        "trend_val": 0.6699,
+        "fpoe": -0.6699
       }
     },
     {
@@ -1423,21 +1529,23 @@
       "player_name": "Kyler Murray",
       "position": "QB",
       "nfl_team": "MIN",
-      "total_pts": 74.96,
+      "total_pts": 74.58,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/frZpvK9Afq1vRWbaZXv_FQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/31833.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.37,
-        "fpor": -2.9256,
-        "trend_val": 0.796,
-        "fpoe": -3.7216
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 8.2867,
+        "fpor": -3.6066,
+        "trend_val": 0.3526,
+        "fpoe": -3.9592
       },
       "injuries_off": {
         "games_played": 6,
-        "fppg": 12.4933,
-        "fpor": -2.2742,
-        "trend_val": 0.631,
-        "fpoe": -2.9052
+        "weeks_scored": 5,
+        "fppg": 12.43,
+        "fpor": -1.514,
+        "trend_val": 0.6245,
+        "fpoe": -2.1385
       }
     },
     {
@@ -1449,21 +1557,23 @@
       "player_name": "Jordan Love",
       "position": "QB",
       "nfl_team": "GB",
-      "total_pts": 192.02,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/kr.cv9_CzEvW8_R.diHvcg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/32696.3.png",
+      "total_pts": 202.82,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/thz8stjkbjwddxqnozi5",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 21.3356,
-        "fpor": 9.04,
-        "trend_val": 0.7355,
-        "fpoe": 8.3045
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 20.282,
+        "fpor": 8.3887,
+        "trend_val": 0.3303,
+        "fpoe": 8.0584
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 21.3356,
-        "fpor": 6.5681,
-        "trend_val": 0.5705,
-        "fpoe": 5.9976
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 20.282,
+        "fpor": 6.338,
+        "trend_val": 0.581,
+        "fpoe": 5.757
       }
     },
     {
@@ -1479,17 +1589,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/m_qM8NCZ0Axr7R49oWPTwA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/40993.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 17.2333,
-        "fpor": 8.9958,
-        "trend_val": 0.6768,
-        "fpoe": 8.319
+        "fpor": 7.6633,
+        "trend_val": 0.3095,
+        "fpoe": 7.3538
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 17.2333,
-        "fpor": 6.8333,
-        "trend_val": 0.5117,
-        "fpoe": 6.3216
+        "fpor": 6.6,
+        "trend_val": 0.5394,
+        "fpoe": 6.0606
       }
     },
     {
@@ -1501,21 +1613,23 @@
       "player_name": "Jadarian Price",
       "position": "RB",
       "nfl_team": "SEA",
-      "total_pts": 21.8,
+      "total_pts": 37.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/hU4wrCOTpxi92OmU9C4hqQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/42654.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 2.4222,
-        "fpor": -5.8153,
-        "trend_val": 0.6199,
-        "fpoe": -6.4352
+        "games_played": 10,
+        "weeks_scored": 6,
+        "fppg": 3.74,
+        "fpor": -5.83,
+        "trend_val": 0.29,
+        "fpoe": -6.12
       },
       "injuries_off": {
-        "games_played": 4,
-        "fppg": 5.45,
-        "fpor": -4.95,
-        "trend_val": 0.4546,
-        "fpoe": -5.4046
+        "games_played": 6,
+        "weeks_scored": 6,
+        "fppg": 6.2333,
+        "fpor": -4.4,
+        "trend_val": 0.4997,
+        "fpoe": -4.8997
       }
     },
     {
@@ -1530,18 +1644,20 @@
       "total_pts": 42.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/hN80sQ635x90TiKS2KvZZA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/31905.2.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.25,
-        "fpor": -2.9875,
-        "trend_val": 0.5647,
-        "fpoe": -3.5522
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 4.6667,
+        "fpor": -4.9033,
+        "trend_val": 0.2717,
+        "fpoe": -5.175
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 5,
         "fppg": 8.4,
-        "fpor": -2.0,
-        "trend_val": 0.3991,
-        "fpoe": -2.3991
+        "fpor": -2.2333,
+        "trend_val": 0.4617,
+        "fpoe": -2.695
       }
     },
     {
@@ -1557,17 +1673,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/4OWJA89uWT_AgmMrHcSkUQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/41795.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 8,
         "fppg": 7.2,
-        "fpor": -1.1125,
-        "trend_val": 0.5111,
-        "fpoe": -1.6236
+        "fpor": -0.5,
+        "trend_val": 0.2546,
+        "fpoe": -0.7546
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 8,
         "fppg": 7.2,
-        "fpor": -1.4429,
-        "trend_val": 0.3451,
-        "fpoe": -1.788
+        "fpor": -1.3556,
+        "trend_val": 0.4253,
+        "fpoe": -1.7809
       }
     },
     {
@@ -1579,21 +1697,23 @@
       "player_name": "Matthew Stafford",
       "position": "QB",
       "nfl_team": "LAR",
-      "total_pts": 147.86,
+      "total_pts": 167.62,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/WB0VYA2W5C4vPf8BtjcFdg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/9265.2.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 16.4289,
-        "fpor": 4.1333,
-        "trend_val": 0.4592,
-        "fpoe": 3.6741
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 16.762,
+        "fpor": 4.8687,
+        "trend_val": 0.2386,
+        "fpoe": 4.6301
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 16.4289,
-        "fpor": 1.6614,
-        "trend_val": 0.2927,
-        "fpoe": 1.3687
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 16.762,
+        "fpor": 2.818,
+        "trend_val": 0.3906,
+        "fpoe": 2.4274
       }
     },
     {
@@ -1608,18 +1728,20 @@
       "total_pts": 31.3,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ebcjvwytgu2y4kqm8ihv",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 3.4778,
-        "fpor": -4.7597,
-        "trend_val": 0.4088,
-        "fpoe": -5.1685
+        "games_played": 10,
+        "weeks_scored": 6,
+        "fppg": 3.13,
+        "fpor": -6.44,
+        "trend_val": 0.2236,
+        "fpoe": -6.6636
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 5.2167,
-        "fpor": -5.1833,
-        "trend_val": 0.2418,
-        "fpoe": -5.4251
+        "fpor": -5.4166,
+        "trend_val": 0.3573,
+        "fpoe": -5.7739
       }
     },
     {
@@ -1634,18 +1756,20 @@
       "total_pts": 38.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/oOjiUdKATa9lZ_1mx_JpaA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252026/31908.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 4.8125,
-        "fpor": -4.375,
-        "trend_val": 0.3599,
-        "fpoe": -4.7349
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 4.2778,
+        "fpor": -4.7222,
+        "trend_val": 0.2096,
+        "fpoe": -4.9318
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 5,
         "fppg": 7.7,
-        "fpor": -3.0571,
-        "trend_val": 0.1923,
-        "fpoe": -3.2494
+        "fpor": -3.1556,
+        "trend_val": 0.3255,
+        "fpoe": -3.4811
       }
     },
     {
@@ -1657,21 +1781,23 @@
       "player_name": "Garrett Wilson",
       "position": "WR",
       "nfl_team": "NYJ",
-      "total_pts": 94.2,
+      "total_pts": 107.3,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/R.E9_N6rpL3Cob_DpH4i1Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/33965.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 10.4667,
-        "fpor": 1.2792,
-        "trend_val": 0.3125,
-        "fpoe": 0.9667
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 10.73,
+        "fpor": 1.73,
+        "trend_val": 0.1965,
+        "fpoe": 1.5335
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 11.775,
-        "fpor": 1.0179,
-        "trend_val": 0.1443,
-        "fpoe": 0.8736
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.9222,
+        "fpor": 1.0666,
+        "trend_val": 0.2951,
+        "fpoe": 0.7715
       }
     },
     {
@@ -1686,18 +1812,20 @@
       "total_pts": 94.32,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/Xxwcn7cYj3bfeX4Ml8GgUg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08072026/30973.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 10.48,
-        "fpor": -1.8156,
-        "trend_val": 0.2666,
-        "fpoe": -2.0822
+        "games_played": 10,
+        "weeks_scored": 7,
+        "fppg": 9.432,
+        "fpor": -2.4613,
+        "trend_val": 0.1842,
+        "fpoe": -2.6455
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 7,
         "fppg": 13.4743,
-        "fpor": -1.2932,
-        "trend_val": 0.0976,
-        "fpoe": -1.3908
+        "fpor": -0.4697,
+        "trend_val": 0.266,
+        "fpoe": -0.7357
       }
     },
     {
@@ -1709,21 +1837,23 @@
       "player_name": "Tyler Warren",
       "position": "TE",
       "nfl_team": "IND",
-      "total_pts": 65.1,
+      "total_pts": 66.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/AuBgYfyEoSIbVVTm9laKLQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/41799.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 7.2333,
-        "fpor": -1.0792,
-        "trend_val": 0.222,
-        "fpoe": -1.3012
+        "games_played": 10,
+        "weeks_scored": 8,
+        "fppg": 6.65,
+        "fpor": -1.05,
+        "trend_val": 0.1727,
+        "fpoe": -1.2227
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 9.3,
-        "fpor": 0.6571,
-        "trend_val": 0.0522,
-        "fpoe": 0.6049
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 8.3125,
+        "fpor": -0.2431,
+        "trend_val": 0.2382,
+        "fpoe": -0.4813
       }
     },
     {
@@ -1735,21 +1865,23 @@
       "player_name": "Jared Goff",
       "position": "QB",
       "nfl_team": "DET",
-      "total_pts": 151.36,
+      "total_pts": 173.78,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/vlSRP_qdMOJ70LchIWUPXg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/29235.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.92,
-        "fpor": 6.6244,
-        "trend_val": 0.1787,
-        "fpoe": 6.4457
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.3089,
+        "fpor": 7.4156,
+        "trend_val": 0.162,
+        "fpoe": 7.2536
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.92,
-        "fpor": 4.1525,
-        "trend_val": 0.0081,
-        "fpoe": 4.1444
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 19.3089,
+        "fpor": 5.3649,
+        "trend_val": 0.2116,
+        "fpoe": 5.1533
       }
     },
     {
@@ -1761,21 +1893,23 @@
       "player_name": "DJ Moore",
       "position": "WR",
       "nfl_team": "BUF",
-      "total_pts": 53.1,
+      "total_pts": 72.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/cRf0PZjrcxCx9Oqer9Uo3Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/30994.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 6.6375,
-        "fpor": -2.55,
-        "trend_val": 0.1368,
-        "fpoe": -2.6868
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 8.0444,
+        "fpor": -0.9556,
+        "trend_val": 0.1519,
+        "fpoe": -1.1075
       },
       "injuries_off": {
-        "games_played": 6,
-        "fppg": 8.85,
-        "fpor": -1.9071,
-        "trend_val": -0.0348,
-        "fpoe": -1.8723
+        "games_played": 7,
+        "weeks_scored": 6,
+        "fppg": 10.3429,
+        "fpor": -0.5127,
+        "trend_val": 0.1861,
+        "fpoe": -0.6988
       }
     },
     {
@@ -1787,21 +1921,23 @@
       "player_name": "Bhayshul Tuten",
       "position": "RB",
       "nfl_team": "JAX",
-      "total_pts": 120.7,
+      "total_pts": 139.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/SRCXwZGkVsSbMwKupYpvLw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08182026/41900.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 15.0875,
-        "fpor": 6.85,
-        "trend_val": 0.0961,
-        "fpoe": 6.7539
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 15.5,
+        "fpor": 5.93,
+        "trend_val": 0.1425,
+        "fpoe": 5.7875
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 15.0875,
-        "fpor": 4.6875,
-        "trend_val": -0.0764,
-        "fpoe": 4.7639
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 15.5,
+        "fpor": 4.8667,
+        "trend_val": 0.1618,
+        "fpoe": 4.7049
       }
     },
     {
@@ -1813,21 +1949,23 @@
       "player_name": "Tetairoa McMillan",
       "position": "WR",
       "nfl_team": "CAR",
-      "total_pts": 104.5,
+      "total_pts": 109.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/bjURNY7S3oVoIbPP221sKw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062026/41793.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 13.0625,
-        "fpor": 3.875,
-        "trend_val": 0.0567,
-        "fpoe": 3.8183
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 12.1667,
+        "fpor": 3.1667,
+        "trend_val": 0.1336,
+        "fpoe": 3.0331
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 13.0625,
-        "fpor": 2.3054,
-        "trend_val": -0.1169,
-        "fpoe": 2.4223
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 12.1667,
+        "fpor": 1.3111,
+        "trend_val": 0.1385,
+        "fpoe": 1.1726
       }
     },
     {
@@ -1843,17 +1981,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z224kbzs62rjuykc0vha",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 7,
         "fppg": 6.9444,
-        "fpor": -2.2431,
-        "trend_val": 0.0184,
-        "fpoe": -2.2615
+        "fpor": -2.0556,
+        "trend_val": 0.1254,
+        "fpoe": -2.181
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 7,
         "fppg": 8.9286,
-        "fpor": -1.8285,
-        "trend_val": -0.1562,
-        "fpoe": -1.6723
+        "fpor": -1.927,
+        "trend_val": 0.1162,
+        "fpoe": -2.0432
       }
     },
     {
@@ -1869,17 +2009,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/niewdl2p2325kpohbw9v",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 8.0889,
-        "fpor": -1.0986,
-        "trend_val": -0.0187,
-        "fpoe": -1.0799
+        "fpor": -0.9111,
+        "trend_val": 0.1177,
+        "fpoe": -1.0288
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 8.0889,
-        "fpor": -2.6682,
-        "trend_val": -0.1944,
-        "fpoe": -2.4738
+        "fpor": -2.7667,
+        "trend_val": 0.0949,
+        "fpoe": -2.8616
       }
     },
     {
@@ -1891,21 +2033,23 @@
       "player_name": "Parker Washington",
       "position": "WR",
       "nfl_team": "JAX",
-      "total_pts": 100.1,
+      "total_pts": 126.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/X77XymjeUdDCpWFiI0lOtw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08182026/40234.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 12.5125,
-        "fpor": 3.325,
-        "trend_val": -0.0547,
-        "fpoe": 3.3797
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.0889,
+        "fpor": 5.0889,
+        "trend_val": 0.1104,
+        "fpoe": 4.9785
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 12.5125,
-        "fpor": 1.7554,
-        "trend_val": -0.2315,
-        "fpoe": 1.9869
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.0889,
+        "fpor": 3.2333,
+        "trend_val": 0.0746,
+        "fpoe": 3.1587
       }
     },
     {
@@ -1917,21 +2061,23 @@
       "player_name": "Luther Burden III",
       "position": "WR",
       "nfl_team": "CHI",
-      "total_pts": 42.5,
+      "total_pts": 114.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/vcs_38fMP0TS1vIlbumWRg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/41824.1.png",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 4.7222,
-        "fpor": -4.4653,
-        "trend_val": -0.0896,
-        "fpoe": -4.3757
+        "weeks_scored": 9,
+        "fppg": 12.7556,
+        "fpor": 3.7556,
+        "trend_val": 0.1036,
+        "fpoe": 3.652
       },
       "injuries_off": {
-        "games_played": 3,
-        "fppg": 14.1667,
-        "fpor": 3.4096,
-        "trend_val": -0.2675,
-        "fpoe": 3.6771
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 12.7556,
+        "fpor": 1.9,
+        "trend_val": 0.0551,
+        "fpoe": 1.8449
       }
     },
     {
@@ -1943,21 +2089,23 @@
       "player_name": "Rhamondre Stevenson",
       "position": "RB",
       "nfl_team": "NE",
-      "total_pts": 102.7,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/HK04kawluEOXeR62foha3g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/33508.1.png",
+      "total_pts": 103.7,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zmpuirvuw4r04inxth5i",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 11.4111,
-        "fpor": 3.1736,
-        "trend_val": -0.1235,
-        "fpoe": 3.2971
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.37,
+        "fpor": 0.8,
+        "trend_val": 0.0973,
+        "fpoe": 0.7027
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 11.4111,
-        "fpor": 1.0111,
-        "trend_val": -0.3026,
-        "fpoe": 1.3137
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.37,
+        "fpor": -0.2633,
+        "trend_val": 0.0365,
+        "fpoe": -0.2998
       }
     },
     {
@@ -1969,21 +2117,23 @@
       "player_name": "Brock Purdy",
       "position": "QB",
       "nfl_team": "SF",
-      "total_pts": 173.3,
+      "total_pts": 207.96,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/v43spyTnux57VJwfxJgwkg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/34218.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 21.6625,
-        "fpor": 9.3669,
-        "trend_val": -0.1563,
-        "fpoe": 9.5232
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 23.1067,
+        "fpor": 11.2134,
+        "trend_val": 0.0914,
+        "fpoe": 11.122
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 21.6625,
-        "fpor": 6.895,
-        "trend_val": -0.3366,
-        "fpoe": 7.2316
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 23.1067,
+        "fpor": 9.1627,
+        "trend_val": 0.0187,
+        "fpoe": 9.144
       }
     },
     {
@@ -1995,21 +2145,23 @@
       "player_name": "Jameson Williams",
       "position": "WR",
       "nfl_team": "DET",
-      "total_pts": 92.7,
+      "total_pts": 97.7,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/owMvSONLoM2eNK8dufTo8w--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/33967.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 11.5875,
-        "fpor": 2.4,
-        "trend_val": -0.1882,
-        "fpoe": 2.5882
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8556,
+        "fpor": 1.8556,
+        "trend_val": 0.0858,
+        "fpoe": 1.7698
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 11.5875,
-        "fpor": 0.8304,
-        "trend_val": -0.3697,
-        "fpoe": 1.2001
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8556,
+        "fpor": 0.0,
+        "trend_val": 0.0016,
+        "fpoe": -0.0016
       }
     },
     {
@@ -2024,18 +2176,20 @@
       "total_pts": 84.5,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/p0VIf5c2cdr0EjVuJakKvw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/27535.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 10.5625,
-        "fpor": 1.375,
-        "trend_val": -0.2191,
-        "fpoe": 1.5941
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 9.3889,
+        "fpor": 0.3889,
+        "trend_val": 0.0806,
+        "fpoe": 0.3083
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 14.0833,
-        "fpor": 3.3262,
-        "trend_val": -0.4018,
-        "fpoe": 3.728
+        "fpor": 3.2277,
+        "trend_val": -0.0147,
+        "fpoe": 3.2424
       }
     },
     {
@@ -2047,21 +2201,23 @@
       "player_name": "Baker Mayfield",
       "position": "QB",
       "nfl_team": "TB",
-      "total_pts": 50.48,
+      "total_pts": 51.88,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gjb8e69jtt1ffqf1afue",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 5.6089,
-        "fpor": -6.6867,
-        "trend_val": -0.249,
-        "fpoe": -6.4377
+        "weeks_scored": 6,
+        "fppg": 5.7644,
+        "fpor": -6.1289,
+        "trend_val": 0.0757,
+        "fpoe": -6.2046
       },
       "injuries_off": {
         "games_played": 6,
-        "fppg": 8.4133,
-        "fpor": -6.3542,
-        "trend_val": -0.433,
-        "fpoe": -5.9212
+        "weeks_scored": 6,
+        "fppg": 8.6467,
+        "fpor": -5.2973,
+        "trend_val": -0.0302,
+        "fpoe": -5.2671
       }
     },
     {
@@ -2073,21 +2229,23 @@
       "player_name": "Sam LaPorta",
       "position": "TE",
       "nfl_team": "DET",
-      "total_pts": 75.6,
+      "total_pts": 77.7,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/DAB5MlcJkzT9XGIrxkPM_g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/40064.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.45,
-        "fpor": 1.1375,
-        "trend_val": -0.2781,
-        "fpoe": 1.4156
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.6333,
+        "fpor": 0.9333,
+        "trend_val": 0.0712,
+        "fpoe": 0.8621
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 9.45,
-        "fpor": 0.8071,
-        "trend_val": -0.4634,
-        "fpoe": 1.2705
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.6333,
+        "fpor": 0.0777,
+        "trend_val": -0.0451,
+        "fpoe": 0.1228
       }
     },
     {
@@ -2099,21 +2257,23 @@
       "player_name": "Jaylen Warren",
       "position": "RB",
       "nfl_team": "PIT",
-      "total_pts": 136.3,
+      "total_pts": 142.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/aeLJ6CcF9iHNAnYV3xe0YA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/34447.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 17.0375,
-        "fpor": 8.8,
-        "trend_val": -0.3063,
-        "fpoe": 9.1063
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 15.8778,
+        "fpor": 6.3078,
+        "trend_val": 0.0669,
+        "fpoe": 6.2409
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 17.0375,
-        "fpor": 6.6375,
-        "trend_val": -0.4928,
-        "fpoe": 7.1303
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 15.8778,
+        "fpor": 5.2445,
+        "trend_val": -0.0594,
+        "fpoe": 5.3039
       }
     },
     {
@@ -2128,18 +2288,20 @@
       "total_pts": 90.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/Lq0buOz6WeFBtJha4zFsjQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252025/27581.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 10.0,
-        "fpor": 0.8125,
-        "trend_val": -0.3336,
-        "fpoe": 1.1461
+        "games_played": 10,
+        "weeks_scored": 6,
+        "fppg": 9.0,
+        "fpor": 0.0,
+        "trend_val": 0.0629,
+        "fpoe": -0.0629
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 15.0,
-        "fpor": 4.2429,
-        "trend_val": -0.5215,
-        "fpoe": 4.7644
+        "fpor": 4.1444,
+        "trend_val": -0.073,
+        "fpoe": 4.2174
       }
     },
     {
@@ -2151,21 +2313,23 @@
       "player_name": "Tucker Kraft",
       "position": "TE",
       "nfl_team": "GB",
-      "total_pts": 72.4,
+      "total_pts": 74.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/2_S7FBVe7Hbf_HH2HcLn3g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/40102.3.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 8.0444,
-        "fpor": -0.2681,
-        "trend_val": -0.3601,
-        "fpoe": 0.092
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 7.48,
+        "fpor": -0.22,
+        "trend_val": 0.0592,
+        "fpoe": -0.2792
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 8.0444,
-        "fpor": -0.5985,
-        "trend_val": -0.5493,
-        "fpoe": -0.0492
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 7.48,
+        "fpor": -1.0756,
+        "trend_val": -0.0861,
+        "fpoe": -0.9895
       }
     },
     {
@@ -2177,21 +2341,23 @@
       "player_name": "C.J. Stroud",
       "position": "QB",
       "nfl_team": "HOU",
-      "total_pts": 170.04,
+      "total_pts": 190.48,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/J2IyiVCB6Fs4XracSm3V5A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/40030.2.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 21.255,
-        "fpor": 8.9594,
-        "trend_val": -0.3858,
-        "fpoe": 9.3452
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 21.1644,
+        "fpor": 9.2711,
+        "trend_val": 0.0557,
+        "fpoe": 9.2154
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 21.255,
-        "fpor": 6.4875,
-        "trend_val": -0.5764,
-        "fpoe": 7.0639
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 21.1644,
+        "fpor": 7.2204,
+        "trend_val": -0.0985,
+        "fpoe": 7.3189
       }
     },
     {
@@ -2206,18 +2372,20 @@
       "total_pts": 32.0,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwpoo1icpnh8emjvqaii",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 4.0,
-        "fpor": -5.1875,
-        "trend_val": -0.4108,
-        "fpoe": -4.7767
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 3.5556,
+        "fpor": -5.4444,
+        "trend_val": 0.0524,
+        "fpoe": -5.4968
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 6,
         "fppg": 4.5714,
-        "fpor": -6.1857,
-        "trend_val": -0.6026,
-        "fpoe": -5.5831
+        "fpor": -6.2842,
+        "trend_val": -0.1104,
+        "fpoe": -6.1738
       }
     },
     {
@@ -2229,21 +2397,23 @@
       "player_name": "George Kittle",
       "position": "TE",
       "nfl_team": "SF",
-      "total_pts": 97.3,
+      "total_pts": 107.7,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/bz8CzByPT.XVa.jFd.6aDg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/30259.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 12.1625,
-        "fpor": 3.85,
-        "trend_val": -0.435,
-        "fpoe": 4.285
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.9667,
+        "fpor": 4.2667,
+        "trend_val": 0.0494,
+        "fpoe": 4.2173
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 12.1625,
-        "fpor": 3.5196,
-        "trend_val": -0.6282,
-        "fpoe": 4.1478
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.9667,
+        "fpor": 3.4111,
+        "trend_val": -0.1218,
+        "fpoe": 3.5329
       }
     },
     {
@@ -2255,21 +2425,23 @@
       "player_name": "Tony Pollard",
       "position": "RB",
       "nfl_team": "TEN",
-      "total_pts": 113.5,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mb2xdrqiys6ktlcuah2n",
+      "total_pts": 133.4,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/XsoQGZvz8ZOH8aRKvCq03g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252026/31960.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 14.1875,
-        "fpor": 5.95,
-        "trend_val": -0.4584,
-        "fpoe": 6.4084
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.8222,
+        "fpor": 5.2522,
+        "trend_val": 0.0465,
+        "fpoe": 5.2057
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 14.1875,
-        "fpor": 3.7875,
-        "trend_val": -0.653,
-        "fpoe": 4.4405
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.8222,
+        "fpor": 4.1889,
+        "trend_val": -0.1328,
+        "fpoe": 4.3217
       }
     },
     {
@@ -2281,21 +2453,23 @@
       "player_name": "Stefon Diggs",
       "position": "WR",
       "nfl_team": "WAS",
-      "total_pts": 75.3,
+      "total_pts": 92.6,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cemcexmscsarpvwhafln",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.4125,
-        "fpor": 0.225,
-        "trend_val": -0.4812,
-        "fpoe": 0.7062
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 10.2889,
+        "fpor": 1.2889,
+        "trend_val": 0.0438,
+        "fpoe": 1.2451
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 10.7571,
-        "fpor": 0.0,
-        "trend_val": -0.6771,
-        "fpoe": 0.6771
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 11.575,
+        "fpor": 0.7194,
+        "trend_val": -0.1432,
+        "fpoe": 0.8626
       }
     },
     {
@@ -2307,21 +2481,23 @@
       "player_name": "Fernando Mendoza",
       "position": "QB",
       "nfl_team": "LV",
-      "total_pts": 0,
+      "total_pts": 16.14,
       "photo_url": "",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 0.0,
-        "fpor": -12.2956,
-        "trend_val": -0.5033,
-        "fpoe": -11.7923
+        "games_played": 10,
+        "weeks_scored": 2,
+        "fppg": 1.614,
+        "fpor": -10.2793,
+        "trend_val": 0.0413,
+        "fpoe": -10.3206
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 0.0,
-        "fpor": -14.7675,
-        "trend_val": -0.7005,
-        "fpoe": -14.067
+        "games_played": 2,
+        "weeks_scored": 2,
+        "fppg": 8.07,
+        "fpor": -5.874,
+        "trend_val": -0.1532,
+        "fpoe": -5.7208
       }
     },
     {
@@ -2333,21 +2509,23 @@
       "player_name": "Daniel Jones",
       "position": "QB",
       "nfl_team": "IND",
-      "total_pts": 82.48,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/5W3_SkGD4wzKKz3D1FrFPQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/31838.1.png",
+      "total_pts": 87.7,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ohvvctuykzwrpqer7xgl",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.1644,
-        "fpor": -3.1312,
-        "trend_val": -0.5247,
-        "fpoe": -2.6065
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 8.77,
+        "fpor": -3.1233,
+        "trend_val": 0.0389,
+        "fpoe": -3.1622
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 9.1644,
-        "fpor": -5.6031,
-        "trend_val": -0.7232,
-        "fpoe": -4.8799
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 8.77,
+        "fpor": -5.174,
+        "trend_val": -0.1627,
+        "fpoe": -5.0113
       }
     },
     {
@@ -2359,21 +2537,23 @@
       "player_name": "Chuba Hubbard",
       "position": "RB",
       "nfl_team": "CAR",
-      "total_pts": 135.6,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rzsvnt0pxsaize2ndhxm",
+      "total_pts": 167.3,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/84nO7y.ExPfjb.8M689CSQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062026/33514.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 16.95,
-        "fpor": 8.7125,
-        "trend_val": -0.5455,
-        "fpoe": 9.258
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 18.5889,
+        "fpor": 9.0189,
+        "trend_val": 0.0367,
+        "fpoe": 8.9822
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 16.95,
-        "fpor": 6.55,
-        "trend_val": -0.7453,
-        "fpoe": 7.2953
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 18.5889,
+        "fpor": 7.9556,
+        "trend_val": -0.1718,
+        "fpoe": 8.1274
       }
     },
     {
@@ -2385,21 +2565,23 @@
       "player_name": "Isaiah Likely",
       "position": "TE",
       "nfl_team": "NYG",
-      "total_pts": 105.8,
+      "total_pts": 132.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/EHF10aQeyuo41zClRCGe5A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08202026/34095.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 13.225,
-        "fpor": 4.9125,
-        "trend_val": -0.5656,
-        "fpoe": 5.4781
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.6667,
+        "fpor": 6.9667,
+        "trend_val": 0.0347,
+        "fpoe": 6.932
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 13.225,
-        "fpor": 4.5821,
-        "trend_val": -0.7668,
-        "fpoe": 5.3489
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.6667,
+        "fpor": 6.1111,
+        "trend_val": -0.1806,
+        "fpoe": 6.2917
       }
     },
     {
@@ -2415,17 +2597,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/GIIf5pQFjmXq8NZNwyi.GA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/31019.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 7,
         "fppg": 6.7222,
-        "fpor": -1.5903,
-        "trend_val": -0.5851,
-        "fpoe": -1.0052
+        "fpor": -0.9778,
+        "trend_val": 0.0327,
+        "fpoe": -1.0105
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 7,
         "fppg": 8.6429,
-        "fpor": 0.0,
-        "trend_val": -0.7877,
-        "fpoe": 0.7877
+        "fpor": 0.0873,
+        "trend_val": -0.1889,
+        "fpoe": 0.2762
       }
     },
     {
@@ -2437,21 +2621,23 @@
       "player_name": "Christian Watson",
       "position": "WR",
       "nfl_team": "GB",
-      "total_pts": 163.4,
+      "total_pts": 168.6,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/zdZ4n05lF0SOcdt4FXNbRw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/33989.3.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 18.1556,
-        "fpor": 8.9681,
-        "trend_val": -0.6041,
-        "fpoe": 9.5722
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 16.86,
+        "fpor": 7.86,
+        "trend_val": 0.0309,
+        "fpoe": 7.8291
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 18.1556,
-        "fpor": 7.3985,
-        "trend_val": -0.808,
-        "fpoe": 8.2065
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 16.86,
+        "fpor": 6.0044,
+        "trend_val": -0.1969,
+        "fpoe": 6.2013
       }
     },
     {
@@ -2466,18 +2652,20 @@
       "total_pts": 8.3,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/txl39rwjrs2fkm1shtxh",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 1.0375,
-        "fpor": -7.2,
-        "trend_val": -0.6225,
-        "fpoe": -6.5775
+        "games_played": 9,
+        "weeks_scored": 2,
+        "fppg": 0.9222,
+        "fpor": -8.6478,
+        "trend_val": 0.0292,
+        "fpoe": -8.677
       },
       "injuries_off": {
         "games_played": 2,
+        "weeks_scored": 2,
         "fppg": 4.15,
-        "fpor": -6.25,
-        "trend_val": -0.8277,
-        "fpoe": -5.4223
+        "fpor": -6.4833,
+        "trend_val": -0.2045,
+        "fpoe": -6.2788
       }
     },
     {
@@ -2489,21 +2677,23 @@
       "player_name": "Harold Fannin Jr.",
       "position": "TE",
       "nfl_team": "CLE",
-      "total_pts": 85.8,
+      "total_pts": 98.4,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/JwOZzpNOcx7X.3gWJWdGHg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062025/41877.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.5333,
-        "fpor": 1.2208,
-        "trend_val": -0.6403,
-        "fpoe": 1.8611
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.84,
+        "fpor": 2.14,
+        "trend_val": 0.0277,
+        "fpoe": 2.1123
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 9.5333,
-        "fpor": 0.8904,
-        "trend_val": -0.8468,
-        "fpoe": 1.7372
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.84,
+        "fpor": 1.2844,
+        "trend_val": -0.2118,
+        "fpoe": 1.4962
       }
     },
     {
@@ -2515,21 +2705,23 @@
       "player_name": "Tyler Shough",
       "position": "QB",
       "nfl_team": "NO",
-      "total_pts": 147.8,
+      "total_pts": 157.62,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/THgYM56gIICXgdIMCbs66w--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08202026/41825.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.475,
-        "fpor": 6.1794,
-        "trend_val": -0.6576,
-        "fpoe": 6.837
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 17.5133,
+        "fpor": 5.62,
+        "trend_val": 0.0262,
+        "fpoe": 5.5938
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.475,
-        "fpor": 3.7075,
-        "trend_val": -0.8654,
-        "fpoe": 4.5729
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 17.5133,
+        "fpor": 3.5693,
+        "trend_val": -0.2188,
+        "fpoe": 3.7881
       }
     },
     {
@@ -2545,17 +2737,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/eo62l8ec8e3lzt86ihth",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 6.3444,
-        "fpor": -1.8931,
-        "trend_val": -0.6743,
-        "fpoe": -1.2188
+        "fpor": -3.2256,
+        "trend_val": 0.0248,
+        "fpoe": -3.2504
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 6.3444,
-        "fpor": -4.0556,
-        "trend_val": -0.8835,
-        "fpoe": -3.1721
+        "fpor": -4.2889,
+        "trend_val": -0.2255,
+        "fpoe": -4.0634
       }
     },
     {
@@ -2566,22 +2760,24 @@
       "player_id": "40126",
       "player_name": "Josh Downs",
       "position": "WR",
-      "nfl_team": "IND",
-      "total_pts": 58.6,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/2N3fbHpcxarK6OYUackvOQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/40126.1.png",
+      "nfl_team": "KC",
+      "total_pts": 71.9,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z3wahaxpmc6d5lcxgh60",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 6.5111,
-        "fpor": -2.6764,
-        "trend_val": -0.6906,
-        "fpoe": -1.9858
+        "weeks_scored": 10,
+        "fppg": 7.9889,
+        "fpor": -1.0111,
+        "trend_val": 0.0235,
+        "fpoe": -1.0346
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 6.5111,
-        "fpor": -4.246,
-        "trend_val": -0.9011,
-        "fpoe": -3.3449
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 7.19,
+        "fpor": -3.6656,
+        "trend_val": -0.2319,
+        "fpoe": -3.4337
       }
     },
     {
@@ -2596,18 +2792,20 @@
       "total_pts": 107.04,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/LV776gg8L7_62EpzmV5.Zg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/34042.2.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 13.38,
-        "fpor": 1.0844,
-        "trend_val": -0.7064,
-        "fpoe": 1.7908
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 11.8933,
+        "fpor": 0.0,
+        "trend_val": 0.0223,
+        "fpoe": -0.0223
       },
       "injuries_off": {
         "games_played": 8,
+        "weeks_scored": 8,
         "fppg": 13.38,
-        "fpor": -1.3875,
-        "trend_val": -0.9181,
-        "fpoe": -0.4694
+        "fpor": -0.564,
+        "trend_val": -0.238,
+        "fpoe": -0.326
       }
     },
     {
@@ -2619,21 +2817,23 @@
       "player_name": "Rico Dowdle",
       "position": "RB",
       "nfl_team": "PIT",
-      "total_pts": 38.1,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mx2bxccuzmdvzbksypws",
+      "total_pts": 42.5,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/ywTo2aUjogCZOwXb2d4J.Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/33100.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 4.7625,
-        "fpor": -3.475,
-        "trend_val": -0.7217,
-        "fpoe": -2.7533
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 4.7222,
+        "fpor": -4.8478,
+        "trend_val": 0.0211,
+        "fpoe": -4.8689
       },
       "injuries_off": {
-        "games_played": 5,
-        "fppg": 7.62,
-        "fpor": -2.78,
-        "trend_val": -0.9347,
-        "fpoe": -1.8453
+        "games_played": 6,
+        "weeks_scored": 6,
+        "fppg": 7.0833,
+        "fpor": -3.55,
+        "trend_val": -0.2438,
+        "fpoe": -3.3062
       }
     },
     {
@@ -2649,17 +2849,19 @@
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/aAqi80yyrSD1W2OGK.E8Kg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/41845.1.png",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 6,
         "fppg": 6.3222,
-        "fpor": -1.9153,
-        "trend_val": -0.7365,
-        "fpoe": -1.1788
+        "fpor": -3.2478,
+        "trend_val": 0.0201,
+        "fpoe": -3.2679
       },
       "injuries_off": {
         "games_played": 6,
+        "weeks_scored": 6,
         "fppg": 9.4833,
-        "fpor": -0.9167,
-        "trend_val": -0.9508,
-        "fpoe": 0.0341
+        "fpor": -1.15,
+        "trend_val": -0.2494,
+        "fpoe": -0.9006
       }
     },
     {
@@ -2675,17 +2877,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cevotvl3ho5h1mioruyg",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 6.4444,
-        "fpor": -1.7931,
-        "trend_val": -0.7509,
-        "fpoe": -1.0422
+        "fpor": -3.1256,
+        "trend_val": 0.0191,
+        "fpoe": -3.1447
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 6.4444,
-        "fpor": -3.9556,
-        "trend_val": -0.9665,
-        "fpoe": -2.9891
+        "fpor": -4.1889,
+        "trend_val": -0.2547,
+        "fpoe": -3.9342
       }
     },
     {
@@ -2700,18 +2904,20 @@
       "total_pts": 9.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qcg9t51wgp3hicavmkmy",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 1.0778,
-        "fpor": -8.1097,
-        "trend_val": -0.7648,
-        "fpoe": -7.3449
+        "games_played": 10,
+        "weeks_scored": 2,
+        "fppg": 0.97,
+        "fpor": -8.03,
+        "trend_val": 0.0182,
+        "fpoe": -8.0482
       },
       "injuries_off": {
         "games_played": 2,
+        "weeks_scored": 2,
         "fppg": 4.85,
-        "fpor": -5.9071,
-        "trend_val": -0.9817,
-        "fpoe": -4.9254
+        "fpor": -6.0056,
+        "trend_val": -0.2598,
+        "fpoe": -5.7458
       }
     },
     {
@@ -2727,6 +2933,7 @@
       "photo_url": "",
       "injuries_on": {
         "games_played": 0,
+        "weeks_scored": 0,
         "fppg": 0.0,
         "fpor": 0.0,
         "trend_val": null,
@@ -2734,6 +2941,7 @@
       },
       "injuries_off": {
         "games_played": 0,
+        "weeks_scored": 0,
         "fppg": 0.0,
         "fpor": 0.0,
         "trend_val": null,
@@ -2752,18 +2960,20 @@
       "total_pts": 42.4,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qew4qhlj4yuf50voko61",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.3,
-        "fpor": -2.9375,
-        "trend_val": -0.7915,
-        "fpoe": -2.146
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 4.7111,
+        "fpor": -4.8589,
+        "trend_val": 0.0165,
+        "fpoe": -4.8754
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 5,
         "fppg": 8.48,
-        "fpor": -1.92,
-        "trend_val": -1.0108,
-        "fpoe": -0.9092
+        "fpor": -2.1533,
+        "trend_val": -0.2694,
+        "fpoe": -1.8839
       }
     },
     {
@@ -2778,18 +2988,20 @@
       "total_pts": 38.3,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/iCoq42m.6mMZL544UDDUMQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/31856.3.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 4.2556,
-        "fpor": -3.9819,
-        "trend_val": -0.8042,
-        "fpoe": -3.1777
+        "games_played": 10,
+        "weeks_scored": 3,
+        "fppg": 3.83,
+        "fpor": -5.74,
+        "trend_val": 0.0157,
+        "fpoe": -5.7557
       },
       "injuries_off": {
         "games_played": 3,
+        "weeks_scored": 3,
         "fppg": 12.7667,
-        "fpor": 2.3667,
-        "trend_val": -1.0248,
-        "fpoe": 3.3915
+        "fpor": 2.1334,
+        "trend_val": -0.2739,
+        "fpoe": 2.4073
       }
     },
     {
@@ -2801,21 +3013,23 @@
       "player_name": "Braelon Allen",
       "position": "RB",
       "nfl_team": "NYJ",
-      "total_pts": 98.5,
+      "total_pts": 103.6,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fmpzgmfjmcbrv1gmqbdn",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 10.9444,
-        "fpor": 2.7069,
-        "trend_val": -0.8166,
-        "fpoe": 3.5235
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.36,
+        "fpor": 0.79,
+        "trend_val": 0.015,
+        "fpoe": 0.775
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 10.9444,
-        "fpor": 0.5444,
-        "trend_val": -1.0383,
-        "fpoe": 1.5827
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.36,
+        "fpor": -0.2733,
+        "trend_val": -0.2782,
+        "fpoe": 0.0049
       }
     },
     {
@@ -2827,21 +3041,23 @@
       "player_name": "Jacoby Brissett",
       "position": "QB",
       "nfl_team": "BAL",
-      "total_pts": 110.66,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qjswiunczrn5xmdiqhlz",
+      "total_pts": 123.46,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/nFglVYdyhb4qp5vEM.wAcQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/11052026/29325.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 12.2956,
-        "fpor": 0.0,
-        "trend_val": -0.8286,
-        "fpoe": 0.8286
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 12.346,
+        "fpor": 0.4527,
+        "trend_val": 0.0143,
+        "fpoe": 0.4384
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 13.8325,
-        "fpor": -0.935,
-        "trend_val": -1.0515,
-        "fpoe": 0.1165
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.7178,
+        "fpor": -0.2262,
+        "trend_val": -0.2822,
+        "fpoe": 0.056
       }
     },
     {
@@ -2853,21 +3069,23 @@
       "player_name": "Rams",
       "position": "DEF",
       "nfl_team": "LAR",
-      "total_pts": 74.0,
+      "total_pts": 98.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 8.2222,
-        "fpor": 2.8472,
-        "trend_val": -0.8402,
-        "fpoe": 3.6874
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.8,
+        "fpor": 4.0222,
+        "trend_val": 0.0137,
+        "fpoe": 4.0085
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 8.2222,
-        "fpor": 2.8472,
-        "trend_val": -1.0643,
-        "fpoe": 3.9115
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.8,
+        "fpor": 4.0222,
+        "trend_val": -0.2862,
+        "fpoe": 4.3084
       }
     },
     {
@@ -2879,21 +3097,23 @@
       "player_name": "Cam Ward",
       "position": "QB",
       "nfl_team": "TEN",
-      "total_pts": 101.52,
+      "total_pts": 120.66,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/l7switu6stlwd2irm8yo",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 12.69,
-        "fpor": 0.3944,
-        "trend_val": -0.8515,
-        "fpoe": 1.2459
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.4067,
+        "fpor": 1.5134,
+        "trend_val": 0.0131,
+        "fpoe": 1.5003
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 12.69,
-        "fpor": -2.0775,
-        "trend_val": -1.0767,
-        "fpoe": -1.0008
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.4067,
+        "fpor": -0.5373,
+        "trend_val": -0.2899,
+        "fpoe": -0.2474
       }
     },
     {
@@ -2905,21 +3125,23 @@
       "player_name": "Blake Corum",
       "position": "RB",
       "nfl_team": "LAR",
-      "total_pts": 89.6,
+      "total_pts": 110.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/VMUSaW4q_.UehllmRZwFXA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252025/40962.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.9556,
-        "fpor": 1.7181,
-        "trend_val": -0.8624,
-        "fpoe": 2.5805
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.0,
+        "fpor": 1.43,
+        "trend_val": 0.0125,
+        "fpoe": 1.4175
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 9.9556,
-        "fpor": -0.4444,
-        "trend_val": -1.0888,
-        "fpoe": 0.6444
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.0,
+        "fpor": 0.3667,
+        "trend_val": -0.2935,
+        "fpoe": 0.6602
       }
     },
     {
@@ -2931,21 +3153,23 @@
       "player_name": "Broncos",
       "position": "DEF",
       "nfl_team": "DEN",
-      "total_pts": 92.0,
+      "total_pts": 109.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 10.2222,
-        "fpor": 4.8472,
-        "trend_val": -0.873,
-        "fpoe": 5.7202
+        "weeks_scored": 9,
+        "fppg": 12.1111,
+        "fpor": 6.3333,
+        "trend_val": 0.012,
+        "fpoe": 6.3213
       },
       "injuries_off": {
         "games_played": 9,
-        "fppg": 10.2222,
-        "fpor": 4.8472,
-        "trend_val": -1.1006,
-        "fpoe": 5.9478
+        "weeks_scored": 9,
+        "fppg": 12.1111,
+        "fpor": 6.3333,
+        "trend_val": -0.2969,
+        "fpoe": 6.6302
       }
     },
     {
@@ -2961,6 +3185,7 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/imxxt8yrbrxptoxr1hw5",
       "injuries_on": {
         "games_played": 0,
+        "weeks_scored": 0,
         "fppg": 0.0,
         "fpor": 0.0,
         "trend_val": null,
@@ -2968,6 +3193,7 @@
       },
       "injuries_off": {
         "games_played": 0,
+        "weeks_scored": 0,
         "fppg": 0.0,
         "fpor": 0.0,
         "trend_val": null,
@@ -2983,21 +3209,23 @@
       "player_name": "Bryce Young",
       "position": "QB",
       "nfl_team": "CAR",
-      "total_pts": 150.58,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vcvhmxvxw2a3armle0af",
+      "total_pts": 158.68,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/V9fTWlvMZ92ho7Eny6yU6A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062026/40029.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 18.8225,
-        "fpor": 6.5269,
-        "trend_val": -0.8932,
-        "fpoe": 7.4201
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 17.6311,
+        "fpor": 5.7378,
+        "trend_val": 0.0111,
+        "fpoe": 5.7267
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 18.8225,
-        "fpor": 4.055,
-        "trend_val": -1.1231,
-        "fpoe": 5.1781
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 17.6311,
+        "fpor": 3.6871,
+        "trend_val": -0.3033,
+        "fpoe": 3.9904
       }
     },
     {
@@ -3009,21 +3237,23 @@
       "player_name": "Brian Thomas Jr.",
       "position": "WR",
       "nfl_team": "JAX",
-      "total_pts": 28.7,
+      "total_pts": 33.1,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/plnekkriys4cm11rnxwl",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 3.5875,
-        "fpor": -5.6,
-        "trend_val": -0.9029,
-        "fpoe": -4.6971
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 3.6778,
+        "fpor": -5.3222,
+        "trend_val": 0.0107,
+        "fpoe": -5.3329
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 4.1,
-        "fpor": -6.6571,
-        "trend_val": -1.1338,
-        "fpoe": -5.5233
+        "games_played": 8,
+        "weeks_scored": 6,
+        "fppg": 4.1375,
+        "fpor": -6.7181,
+        "trend_val": -0.3063,
+        "fpoe": -6.4118
       }
     },
     {
@@ -3035,21 +3265,23 @@
       "player_name": "De'Zhaun Stribling",
       "position": "WR",
       "nfl_team": "SF",
-      "total_pts": 0,
+      "total_pts": 0.0,
       "photo_url": "",
       "injuries_on": {
-        "games_played": 8,
+        "games_played": 9,
+        "weeks_scored": 0,
         "fppg": 0.0,
-        "fpor": -9.1875,
-        "trend_val": -0.9123,
-        "fpoe": -8.2752
+        "fpor": -9.0,
+        "trend_val": 0.0103,
+        "fpoe": -9.0103
       },
       "injuries_off": {
         "games_played": 1,
+        "weeks_scored": 0,
         "fppg": 0.0,
-        "fpor": -10.7571,
-        "trend_val": -1.1443,
-        "fpoe": -9.6128
+        "fpor": -10.8556,
+        "trend_val": -0.3091,
+        "fpoe": -10.5465
       }
     },
     {
@@ -3065,17 +3297,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ilkheljdx4hbjpisulke",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 8,
         "fppg": 4.8222,
-        "fpor": -4.3653,
-        "trend_val": -0.9214,
-        "fpoe": -3.4439
+        "fpor": -4.1778,
+        "trend_val": 0.0099,
+        "fpoe": -4.1877
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 8,
         "fppg": 4.8222,
-        "fpor": -5.9349,
-        "trend_val": -1.1545,
-        "fpoe": -4.7804
+        "fpor": -6.0334,
+        "trend_val": -0.3119,
+        "fpoe": -5.7215
       }
     },
     {
@@ -3087,21 +3321,23 @@
       "player_name": "Kyle Pitts Sr.",
       "position": "TE",
       "nfl_team": "ATL",
-      "total_pts": 58.5,
+      "total_pts": 63.5,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xczipzxvytnmvgznhhb4",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 6.5,
-        "fpor": -1.8125,
-        "trend_val": -0.9302,
-        "fpoe": -0.8823
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 6.35,
+        "fpor": -1.35,
+        "trend_val": 0.0096,
+        "fpoe": -1.3596
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 6.5,
-        "fpor": -2.1429,
-        "trend_val": -1.1643,
-        "fpoe": -0.9786
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 6.35,
+        "fpor": -2.2056,
+        "trend_val": -0.3145,
+        "fpoe": -1.8911
       }
     },
     {
@@ -3116,18 +3352,20 @@
       "total_pts": 4.4,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uhb95fij1uo92ymqxpmg",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 0.4889,
-        "fpor": -8.6986,
-        "trend_val": -0.9388,
-        "fpoe": -7.7598
+        "games_played": 10,
+        "weeks_scored": 2,
+        "fppg": 0.44,
+        "fpor": -8.56,
+        "trend_val": 0.0092,
+        "fpoe": -8.5692
       },
       "injuries_off": {
         "games_played": 2,
+        "weeks_scored": 2,
         "fppg": 2.2,
-        "fpor": -8.5571,
-        "trend_val": -1.1739,
-        "fpoe": -7.3832
+        "fpor": -8.6556,
+        "trend_val": -0.317,
+        "fpoe": -8.3386
       }
     },
     {
@@ -3139,21 +3377,23 @@
       "player_name": "Travis Kelce",
       "position": "TE",
       "nfl_team": "KC",
-      "total_pts": 83.8,
+      "total_pts": 87.8,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/ynhkrbJAJKmF5XgXM2ydDg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/26686.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 10.475,
-        "fpor": 2.1625,
-        "trend_val": -0.9471,
-        "fpoe": 3.1096
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.7556,
+        "fpor": 2.0556,
+        "trend_val": 0.0089,
+        "fpoe": 2.0467
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 10.475,
-        "fpor": 1.8321,
-        "trend_val": -1.1833,
-        "fpoe": 3.0154
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.7556,
+        "fpor": 1.2,
+        "trend_val": -0.3194,
+        "fpoe": 1.5194
       }
     },
     {
@@ -3165,21 +3405,23 @@
       "player_name": "DK Metcalf",
       "position": "WR",
       "nfl_team": "PIT",
-      "total_pts": 62.4,
-      "photo_url": "https://s.yimg.com/iu/api/res/1.2/xNQy._m0pGTaF4D.WKgjsA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/31896.1.png",
+      "total_pts": 76.8,
+      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kxql4sjfelubhxawu2zh",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 7.8,
-        "fpor": -1.3875,
-        "trend_val": -0.9551,
-        "fpoe": -0.4324
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.5333,
+        "fpor": -0.4667,
+        "trend_val": 0.0087,
+        "fpoe": -0.4754
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 7.8,
-        "fpor": -2.9571,
-        "trend_val": -1.1923,
-        "fpoe": -1.7648
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.5333,
+        "fpor": -2.3223,
+        "trend_val": -0.3217,
+        "fpoe": -2.0006
       }
     },
     {
@@ -3191,21 +3433,23 @@
       "player_name": "Jordan Mason",
       "position": "RB",
       "nfl_team": "MIN",
-      "total_pts": 25.9,
+      "total_pts": 31.8,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qeeucinnxl8mpzaw23hc",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 3.2375,
-        "fpor": -5.0,
-        "trend_val": -0.9629,
-        "fpoe": -4.0371
+        "games_played": 9,
+        "weeks_scored": 5,
+        "fppg": 3.5333,
+        "fpor": -6.0367,
+        "trend_val": 0.0084,
+        "fpoe": -6.0451
       },
       "injuries_off": {
-        "games_played": 4,
-        "fppg": 6.475,
-        "fpor": -3.925,
-        "trend_val": -1.2011,
-        "fpoe": -2.7239
+        "games_played": 5,
+        "weeks_scored": 5,
+        "fppg": 6.36,
+        "fpor": -4.2733,
+        "trend_val": -0.3239,
+        "fpoe": -3.9494
       }
     },
     {
@@ -3217,21 +3461,23 @@
       "player_name": "MarShawn Lloyd",
       "position": "RB",
       "nfl_team": "GB",
-      "total_pts": 45.3,
+      "total_pts": 50.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xp8sd4enimuk4zd0aqgu",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 5.0333,
-        "fpor": -3.2042,
-        "trend_val": -0.9705,
-        "fpoe": -2.2337
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 5.07,
+        "fpor": -4.5,
+        "trend_val": 0.0081,
+        "fpoe": -4.5081
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 5.6625,
-        "fpor": -4.7375,
-        "trend_val": -1.2097,
-        "fpoe": -3.5278
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 5.6333,
+        "fpor": -5.0,
+        "trend_val": -0.326,
+        "fpoe": -4.674
       }
     },
     {
@@ -3243,21 +3489,23 @@
       "player_name": "Makai Lemon",
       "position": "WR",
       "nfl_team": "PHI",
-      "total_pts": 0,
+      "total_pts": 55.2,
       "photo_url": "",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 0.0,
-        "fpor": -9.1875,
-        "trend_val": -0.9779,
-        "fpoe": -8.2096
+        "weeks_scored": 9,
+        "fppg": 6.1333,
+        "fpor": -2.8667,
+        "trend_val": 0.0079,
+        "fpoe": -2.8746
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 0.0,
-        "fpor": -10.7571,
-        "trend_val": -1.218,
-        "fpoe": -9.5391
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 6.1333,
+        "fpor": -4.7223,
+        "trend_val": -0.328,
+        "fpoe": -4.3943
       }
     },
     {
@@ -3269,21 +3517,23 @@
       "player_name": "Brandon Aubrey",
       "position": "K",
       "nfl_team": "DAL",
-      "total_pts": 83.0,
+      "total_pts": 94.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/QFhJ3YtUbKOBqoSm.lOY6Q--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/40819.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 9.2222,
-        "fpor": 0.2222,
-        "trend_val": -0.985,
-        "fpoe": 1.2072
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.4,
+        "fpor": 0.4,
+        "trend_val": 0.0077,
+        "fpoe": 0.3923
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 9.2222,
-        "fpor": 0.2222,
-        "trend_val": -1.2261,
-        "fpoe": 1.4483
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.4,
+        "fpor": 0.4,
+        "trend_val": -0.3299,
+        "fpoe": 0.7299
       }
     },
     {
@@ -3295,21 +3545,23 @@
       "player_name": "Ravens",
       "position": "DEF",
       "nfl_team": "BAL",
-      "total_pts": 64.0,
+      "total_pts": 68.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 7.1111,
-        "fpor": 1.7361,
-        "trend_val": -0.9919,
-        "fpoe": 2.728
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 6.8,
+        "fpor": 1.0222,
+        "trend_val": 0.0075,
+        "fpoe": 1.0147
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 7.1111,
-        "fpor": 1.7361,
-        "trend_val": -1.2339,
-        "fpoe": 2.97
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 6.8,
+        "fpor": 1.0222,
+        "trend_val": -0.3317,
+        "fpoe": 1.3539
       }
     },
     {
@@ -3321,21 +3573,23 @@
       "player_name": "Seahawks",
       "position": "DEF",
       "nfl_team": "SEA",
-      "total_pts": 74.0,
+      "total_pts": 118.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 8.2222,
-        "fpor": 2.8472,
-        "trend_val": -0.9986,
-        "fpoe": 3.8458
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.8,
+        "fpor": 6.0222,
+        "trend_val": 0.0073,
+        "fpoe": 6.0149
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 8.2222,
-        "fpor": 2.8472,
-        "trend_val": -1.2416,
-        "fpoe": 4.0888
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 11.8,
+        "fpor": 6.0222,
+        "trend_val": -0.3335,
+        "fpoe": 6.3557
       }
     },
     {
@@ -3347,21 +3601,23 @@
       "player_name": "Carnell Tate",
       "position": "WR",
       "nfl_team": "TEN",
-      "total_pts": 19.1,
+      "total_pts": 61.3,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/k9TrMbXiaW_YxKds95cjag--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/42626.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 2.3875,
-        "fpor": -6.8,
-        "trend_val": -1.0051,
-        "fpoe": -5.7949
+        "games_played": 9,
+        "weeks_scored": 7,
+        "fppg": 6.8111,
+        "fpor": -2.1889,
+        "trend_val": 0.0071,
+        "fpoe": -2.196
       },
       "injuries_off": {
-        "games_played": 2,
-        "fppg": 9.55,
-        "fpor": -1.2071,
-        "trend_val": -1.249,
-        "fpoe": 0.0419
+        "games_played": 7,
+        "weeks_scored": 7,
+        "fppg": 8.7571,
+        "fpor": -2.0985,
+        "trend_val": -0.3352,
+        "fpoe": -1.7633
       }
     },
     {
@@ -3377,17 +3633,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kqwmqcrlrwmqcvfuguhs",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 5.6778,
-        "fpor": -3.5097,
-        "trend_val": -1.0114,
-        "fpoe": -2.4983
+        "fpor": -3.3222,
+        "trend_val": 0.0069,
+        "fpoe": -3.3291
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 5.6778,
-        "fpor": -5.0793,
-        "trend_val": -1.2562,
-        "fpoe": -3.8231
+        "fpor": -5.1778,
+        "trend_val": -0.3368,
+        "fpoe": -4.841
       }
     },
     {
@@ -3402,18 +3660,20 @@
       "total_pts": 96.18,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/W8_S7Ff5gcMbMBpBx_63rQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08052026/40121.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 10.6867,
-        "fpor": 1.4992,
-        "trend_val": -1.0175,
-        "fpoe": 2.5167
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 9.618,
+        "fpor": 0.618,
+        "trend_val": 0.0068,
+        "fpoe": 0.6112
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 10.6867,
-        "fpor": -0.0704,
-        "trend_val": -1.2632,
-        "fpoe": 1.1928
+        "fpor": -0.1689,
+        "trend_val": -0.3383,
+        "fpoe": 0.1694
       }
     },
     {
@@ -3428,18 +3688,20 @@
       "total_pts": 46.9,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mi4lzk9gvjrvo6rwdf1e",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.8625,
-        "fpor": -3.325,
-        "trend_val": -1.0235,
-        "fpoe": -2.3015
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 5.2111,
+        "fpor": -3.7889,
+        "trend_val": 0.0066,
+        "fpoe": -3.7955
       },
       "injuries_off": {
         "games_played": 7,
+        "weeks_scored": 6,
         "fppg": 6.7,
-        "fpor": -4.0571,
-        "trend_val": -1.27,
-        "fpoe": -2.7871
+        "fpor": -4.1556,
+        "trend_val": -0.3398,
+        "fpoe": -3.8158
       }
     },
     {
@@ -3455,17 +3717,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bkkk3uuouhcobydqawro",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 4,
         "fppg": 6.7556,
-        "fpor": -1.4819,
-        "trend_val": -1.0292,
-        "fpoe": -0.4527
+        "fpor": -2.8144,
+        "trend_val": 0.0065,
+        "fpoe": -2.8209
       },
       "injuries_off": {
         "games_played": 4,
+        "weeks_scored": 4,
         "fppg": 15.2,
-        "fpor": 4.8,
-        "trend_val": -1.2766,
-        "fpoe": 6.0766
+        "fpor": 4.5667,
+        "trend_val": -0.3412,
+        "fpoe": 4.9079
       }
     },
     {
@@ -3477,21 +3741,23 @@
       "player_name": "Aaron Jones Sr.",
       "position": "RB",
       "nfl_team": "MIN",
-      "total_pts": 76.9,
+      "total_pts": 88.9,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/PghAktupcNVLfkjAyCUacQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08152025/30295.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.6125,
-        "fpor": 1.375,
-        "trend_val": -1.0348,
-        "fpoe": 2.4098
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.8778,
+        "fpor": 0.3078,
+        "trend_val": 0.0064,
+        "fpoe": 0.3014
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 9.6125,
-        "fpor": -0.7875,
-        "trend_val": -1.283,
-        "fpoe": 0.4955
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.8778,
+        "fpor": -0.7555,
+        "trend_val": -0.3425,
+        "fpoe": -0.413
       }
     },
     {
@@ -3503,21 +3769,23 @@
       "player_name": "Lions",
       "position": "DEF",
       "nfl_team": "DET",
-      "total_pts": 61.0,
+      "total_pts": 101.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 7.625,
-        "fpor": 2.25,
-        "trend_val": -1.0402,
-        "fpoe": 3.2902
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 11.2222,
+        "fpor": 5.4444,
+        "trend_val": 0.0063,
+        "fpoe": 5.4381
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 7.625,
-        "fpor": 2.25,
-        "trend_val": -1.2892,
-        "fpoe": 3.5392
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 11.2222,
+        "fpor": 5.4444,
+        "trend_val": -0.3438,
+        "fpoe": 5.7882
       }
     },
     {
@@ -3529,21 +3797,23 @@
       "player_name": "Texans",
       "position": "DEF",
       "nfl_team": "HOU",
-      "total_pts": 64.0,
+      "total_pts": 104.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 8.0,
-        "fpor": 2.625,
-        "trend_val": -1.0455,
-        "fpoe": 3.6705
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.5556,
+        "fpor": 5.7778,
+        "trend_val": 0.0061,
+        "fpoe": 5.7717
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 8.0,
-        "fpor": 2.625,
-        "trend_val": -1.2953,
-        "fpoe": 3.9203
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.5556,
+        "fpor": 5.7778,
+        "trend_val": -0.345,
+        "fpoe": 6.1228
       }
     },
     {
@@ -3555,21 +3825,23 @@
       "player_name": "Emmett Johnson",
       "position": "RB",
       "nfl_team": "KC",
-      "total_pts": 0,
-      "photo_url": "",
+      "total_pts": 89.9,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/F5QaG0gDxVg5LW4WnIqe3w--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/42796.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 0.0,
-        "fpor": -8.2375,
-        "trend_val": -1.0505,
-        "fpoe": -7.187
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.9889,
+        "fpor": 0.4189,
+        "trend_val": 0.006,
+        "fpoe": 0.4129
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 0.0,
-        "fpor": -10.4,
-        "trend_val": -1.3011,
-        "fpoe": -9.0989
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.9889,
+        "fpor": -0.6444,
+        "trend_val": -0.3462,
+        "fpoe": -0.2982
       }
     },
     {
@@ -3581,21 +3853,23 @@
       "player_name": "Mark Andrews",
       "position": "TE",
       "nfl_team": "BAL",
-      "total_pts": 43.2,
+      "total_pts": 55.4,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u4xzz7tclch0tpzm9hhz",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 4.8,
-        "fpor": -3.5125,
-        "trend_val": -1.0555,
-        "fpoe": -2.457
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 5.54,
+        "fpor": -2.16,
+        "trend_val": 0.0059,
+        "fpoe": -2.1659
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 4.8,
-        "fpor": -3.8429,
-        "trend_val": -1.3069,
-        "fpoe": -2.536
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 5.54,
+        "fpor": -3.0156,
+        "trend_val": -0.3473,
+        "fpoe": -2.6683
       }
     },
     {
@@ -3607,21 +3881,23 @@
       "player_name": "Dalton Kincaid",
       "position": "TE",
       "nfl_team": "BUF",
-      "total_pts": 70.9,
+      "total_pts": 77.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z7k857flehljboaixj8m",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 8.8625,
-        "fpor": 0.55,
-        "trend_val": -1.0603,
-        "fpoe": 1.6103
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.6333,
+        "fpor": 0.9333,
+        "trend_val": 0.0059,
+        "fpoe": 0.9274
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 8.8625,
-        "fpor": 0.2196,
-        "trend_val": -1.3124,
-        "fpoe": 1.532
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.6333,
+        "fpor": 0.0777,
+        "trend_val": -0.3484,
+        "fpoe": 0.4261
       }
     },
     {
@@ -3633,21 +3909,23 @@
       "player_name": "Mike Washington Jr.",
       "position": "RB",
       "nfl_team": "LV",
-      "total_pts": 0,
+      "total_pts": 39.3,
       "photo_url": "",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 0.0,
-        "fpor": -8.2375,
-        "trend_val": -1.0649,
-        "fpoe": -7.1726
+        "games_played": 10,
+        "weeks_scored": 9,
+        "fppg": 3.93,
+        "fpor": -5.64,
+        "trend_val": 0.0058,
+        "fpoe": -5.6458
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 0.0,
-        "fpor": -10.4,
-        "trend_val": -1.3178,
-        "fpoe": -9.0822
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 4.3667,
+        "fpor": -6.2666,
+        "trend_val": -0.3494,
+        "fpoe": -5.9172
       }
     },
     {
@@ -3659,21 +3937,23 @@
       "player_name": "Quentin Johnston",
       "position": "WR",
       "nfl_team": "LAC",
-      "total_pts": 41.3,
+      "total_pts": 42.4,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lyvsrjh4mjb4dqwp6shm",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.1625,
-        "fpor": -4.025,
-        "trend_val": -1.0694,
-        "fpoe": -2.9556
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 4.7111,
+        "fpor": -4.2889,
+        "trend_val": 0.0057,
+        "fpoe": -4.2946
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 5.9,
-        "fpor": -4.8571,
-        "trend_val": -1.3231,
-        "fpoe": -3.534
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 5.3,
+        "fpor": -5.5556,
+        "trend_val": -0.3504,
+        "fpoe": -5.2052
       }
     },
     {
@@ -3685,21 +3965,23 @@
       "player_name": "Chris Rodriguez Jr.",
       "position": "RB",
       "nfl_team": "JAX",
-      "total_pts": 52.4,
+      "total_pts": 52.9,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pknd5uajvpvfd8c744im",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 6.55,
-        "fpor": -1.6875,
-        "trend_val": -1.0738,
-        "fpoe": -0.6137
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 5.8778,
+        "fpor": -3.6922,
+        "trend_val": 0.0056,
+        "fpoe": -3.6978
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 6.55,
-        "fpor": -3.85,
-        "trend_val": -1.3282,
-        "fpoe": -2.5218
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 5.8778,
+        "fpor": -4.7555,
+        "trend_val": -0.3513,
+        "fpoe": -4.4042
       }
     },
     {
@@ -3714,18 +3996,20 @@
       "total_pts": 45.1,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xpykb0tbosfwsn6dqstb",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 5.0111,
-        "fpor": -3.3014,
-        "trend_val": -1.078,
-        "fpoe": -2.2234
+        "games_played": 10,
+        "weeks_scored": 7,
+        "fppg": 4.51,
+        "fpor": -3.19,
+        "trend_val": 0.0055,
+        "fpoe": -3.1955
       },
       "injuries_off": {
         "games_played": 8,
+        "weeks_scored": 7,
         "fppg": 5.6375,
-        "fpor": -3.0054,
-        "trend_val": -1.3331,
-        "fpoe": -1.6723
+        "fpor": -2.9181,
+        "trend_val": -0.3522,
+        "fpoe": -2.5659
       }
     },
     {
@@ -3737,21 +4021,23 @@
       "player_name": "Patriots",
       "position": "DEF",
       "nfl_team": "NE",
-      "total_pts": 34.0,
+      "total_pts": 96.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 3.7778,
-        "fpor": -1.5972,
-        "trend_val": -1.0821,
-        "fpoe": -0.5151
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.6,
+        "fpor": 3.8222,
+        "trend_val": 0.0055,
+        "fpoe": 3.8167
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 3.7778,
-        "fpor": -1.5972,
-        "trend_val": -1.3379,
-        "fpoe": -0.2593
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 9.6,
+        "fpor": 3.8222,
+        "trend_val": -0.3531,
+        "fpoe": 4.1753
       }
     },
     {
@@ -3763,21 +4049,23 @@
       "player_name": "Browns",
       "position": "DEF",
       "nfl_team": "CLE",
-      "total_pts": 57.0,
+      "total_pts": 105.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 6.3333,
-        "fpor": 0.9583,
-        "trend_val": -1.0861,
-        "fpoe": 2.0444
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.5,
+        "fpor": 4.7222,
+        "trend_val": 0.0054,
+        "fpoe": 4.7168
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 6.3333,
-        "fpor": 0.9583,
-        "trend_val": -1.3426,
-        "fpoe": 2.3009
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 10.5,
+        "fpor": 4.7222,
+        "trend_val": -0.3539,
+        "fpoe": 5.0761
       }
     },
     {
@@ -3789,21 +4077,23 @@
       "player_name": "Jason Myers",
       "position": "K",
       "nfl_team": "SEA",
-      "total_pts": 73.0,
+      "total_pts": 75.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/INl0_KrycGL0EGMm.WaPKQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08072026/28378.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 8.1111,
-        "fpor": -0.8889,
-        "trend_val": -1.09,
-        "fpoe": 0.2011
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 7.5,
+        "fpor": -1.5,
+        "trend_val": 0.0054,
+        "fpoe": -1.5054
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 8.1111,
-        "fpor": -0.8889,
-        "trend_val": -1.3471,
-        "fpoe": 0.4582
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 7.5,
+        "fpor": -1.5,
+        "trend_val": -0.3547,
+        "fpoe": -1.1453
       }
     },
     {
@@ -3815,21 +4105,23 @@
       "player_name": "Ka'imi Fairbairn",
       "position": "K",
       "nfl_team": "HOU",
-      "total_pts": 93.0,
+      "total_pts": 100.0,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nbrs7doetqydf2rzhjjl",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 11.625,
-        "fpor": 2.625,
-        "trend_val": -1.0937,
-        "fpoe": 3.7187
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.1111,
+        "fpor": 2.1111,
+        "trend_val": 0.0053,
+        "fpoe": 2.1058
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 11.625,
-        "fpor": 2.625,
-        "trend_val": -1.3516,
-        "fpoe": 3.9766
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.1111,
+        "fpor": 2.1111,
+        "trend_val": -0.3554,
+        "fpoe": 2.4665
       }
     },
     {
@@ -3841,21 +4133,23 @@
       "player_name": "Cameron Dicker",
       "position": "K",
       "nfl_team": "LAC",
-      "total_pts": 61.0,
+      "total_pts": 72.0,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fvkop13kntnwv3amucpf",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 7.625,
-        "fpor": -1.375,
-        "trend_val": -1.0974,
-        "fpoe": -0.2776
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.0,
+        "fpor": -1.0,
+        "trend_val": 0.0052,
+        "fpoe": -1.0052
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 7.625,
-        "fpor": -1.375,
-        "trend_val": -1.3559,
-        "fpoe": -0.0191
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 8.0,
+        "fpor": -1.0,
+        "trend_val": -0.3562,
+        "fpoe": -0.6438
       }
     },
     {
@@ -3867,21 +4161,23 @@
       "player_name": "Eagles",
       "position": "DEF",
       "nfl_team": "PHI",
-      "total_pts": 10.0,
+      "total_pts": 52.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 1.1111,
-        "fpor": -4.2639,
-        "trend_val": -1.1009,
-        "fpoe": -3.163
+        "weeks_scored": 8,
+        "fppg": 5.7778,
+        "fpor": 0.0,
+        "trend_val": 0.0052,
+        "fpoe": -0.0052
       },
       "injuries_off": {
         "games_played": 9,
-        "fppg": 1.1111,
-        "fpor": -4.2639,
-        "trend_val": -1.36,
-        "fpoe": -2.9039
+        "weeks_scored": 8,
+        "fppg": 5.7778,
+        "fpor": 0.0,
+        "trend_val": -0.3568,
+        "fpoe": 0.3568
       }
     },
     {
@@ -3893,21 +4189,23 @@
       "player_name": "Tank Bigsby",
       "position": "RB",
       "nfl_team": "PHI",
-      "total_pts": 16.6,
+      "total_pts": 15.6,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vfkdjfpiyrcuzahrmfvn",
       "injuries_on": {
         "games_played": 9,
-        "fppg": 1.8444,
-        "fpor": -6.3931,
-        "trend_val": -1.1043,
-        "fpoe": -5.2888
+        "weeks_scored": 3,
+        "fppg": 1.7333,
+        "fpor": -7.8367,
+        "trend_val": 0.0052,
+        "fpoe": -7.8419
       },
       "injuries_off": {
         "games_played": 4,
-        "fppg": 4.15,
-        "fpor": -6.25,
-        "trend_val": -1.3641,
-        "fpoe": -4.8859
+        "weeks_scored": 3,
+        "fppg": 3.9,
+        "fpor": -6.7333,
+        "trend_val": -0.3575,
+        "fpoe": -6.3758
       }
     },
     {
@@ -3919,21 +4217,23 @@
       "player_name": "Hunter Henry",
       "position": "TE",
       "nfl_team": "NE",
-      "total_pts": 64.1,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cvlunbqgztudbhjrug7l",
+      "total_pts": 67.3,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/ALLSFXgdZqO6u8paJbFTKQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/29269.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 7.1222,
-        "fpor": -1.1903,
-        "trend_val": -1.1077,
-        "fpoe": -0.0826
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 6.73,
+        "fpor": -0.97,
+        "trend_val": 0.0051,
+        "fpoe": -0.9751
       },
       "injuries_off": {
-        "games_played": 9,
-        "fppg": 7.1222,
-        "fpor": -1.5207,
-        "trend_val": -1.368,
-        "fpoe": -0.1527
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 6.73,
+        "fpor": -1.8256,
+        "trend_val": -0.3581,
+        "fpoe": -1.4675
       }
     },
     {
@@ -3945,21 +4245,23 @@
       "player_name": "KC Concepcion Jr.",
       "position": "WR",
       "nfl_team": "CLE",
-      "total_pts": 5.8,
-      "photo_url": "",
+      "total_pts": 83.1,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/hiQScgAqjz9rvRk_yQdxcg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/42646.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 0.6444,
-        "fpor": -8.5431,
-        "trend_val": -1.1109,
-        "fpoe": -7.4322
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 8.31,
+        "fpor": -0.69,
+        "trend_val": 0.0051,
+        "fpoe": -0.6951
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 5.8,
-        "fpor": -4.9571,
-        "trend_val": -1.3718,
-        "fpoe": -3.5853
+        "games_played": 10,
+        "weeks_scored": 10,
+        "fppg": 8.31,
+        "fpor": -2.5456,
+        "trend_val": -0.3587,
+        "fpoe": -2.1869
       }
     },
     {
@@ -3971,21 +4273,23 @@
       "player_name": "Vikings",
       "position": "DEF",
       "nfl_team": "MIN",
-      "total_pts": 132.0,
+      "total_pts": 164.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 16.5,
-        "fpor": 11.125,
-        "trend_val": -1.114,
-        "fpoe": 12.239
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 18.2222,
+        "fpor": 12.4444,
+        "trend_val": 0.005,
+        "fpoe": 12.4394
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 16.5,
-        "fpor": 11.125,
-        "trend_val": -1.3755,
-        "fpoe": 12.5005
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 18.2222,
+        "fpor": 12.4444,
+        "trend_val": -0.3593,
+        "fpoe": 12.8037
       }
     },
     {
@@ -4000,18 +4304,20 @@
       "total_pts": 29.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/y3t1lgmXypqtZ__kodxkwA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/41312.2.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 3.2222,
-        "fpor": -5.7778,
-        "trend_val": -1.117,
-        "fpoe": -4.6608
+        "games_played": 10,
+        "weeks_scored": 5,
+        "fppg": 2.9,
+        "fpor": -6.1,
+        "trend_val": 0.005,
+        "fpoe": -6.105
       },
       "injuries_off": {
         "games_played": 5,
+        "weeks_scored": 5,
         "fppg": 5.8,
         "fpor": -3.2,
-        "trend_val": -1.3792,
-        "fpoe": -1.8208
+        "trend_val": -0.3598,
+        "fpoe": -2.8402
       }
     },
     {
@@ -4023,21 +4329,23 @@
       "player_name": "Harrison Butker",
       "position": "K",
       "nfl_team": "KC",
-      "total_pts": 64.0,
+      "total_pts": 69.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/g6ka6HNX1pNj8nv3uCYYRA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/30346.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 8.0,
-        "fpor": -1.0,
-        "trend_val": -1.12,
-        "fpoe": 0.12
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 7.6667,
+        "fpor": -1.3333,
+        "trend_val": 0.005,
+        "fpoe": -1.3383
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 8.0,
-        "fpor": -1.0,
-        "trend_val": -1.3827,
-        "fpoe": 0.3827
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 7.6667,
+        "fpor": -1.3333,
+        "trend_val": -0.3604,
+        "fpoe": -0.9729
       }
     },
     {
@@ -4049,21 +4357,23 @@
       "player_name": "Cam Little",
       "position": "K",
       "nfl_team": "JAX",
-      "total_pts": 79.0,
+      "total_pts": 98.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/t7UkDRo.julV_UT4jZ7CHA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08182026/41062.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.875,
-        "fpor": 0.875,
-        "trend_val": -1.1228,
-        "fpoe": 1.9978
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8889,
+        "fpor": 1.8889,
+        "trend_val": 0.0049,
+        "fpoe": 1.884
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 9.875,
-        "fpor": 0.875,
-        "trend_val": -1.3861,
-        "fpoe": 2.2611
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 10.8889,
+        "fpor": 1.8889,
+        "trend_val": -0.3609,
+        "fpoe": 2.2498
       }
     },
     {
@@ -4075,21 +4385,23 @@
       "player_name": "Will Reichard",
       "position": "K",
       "nfl_team": "MIN",
-      "total_pts": 91.0,
+      "total_pts": 103.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/raWX2nlQ5byL7dpG1YPu1w--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192026/41093.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 11.375,
-        "fpor": 2.375,
-        "trend_val": -1.1256,
-        "fpoe": 3.5006
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.4444,
+        "fpor": 2.4444,
+        "trend_val": 0.0049,
+        "fpoe": 2.4395
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 11.375,
-        "fpor": 2.375,
-        "trend_val": -1.3894,
-        "fpoe": 3.7644
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 11.4444,
+        "fpor": 2.4444,
+        "trend_val": -0.3614,
+        "fpoe": 2.8058
       }
     },
     {
@@ -4101,21 +4413,23 @@
       "player_name": "Deebo Samuel Sr.",
       "position": "WR",
       "nfl_team": "SF",
-      "total_pts": 46.4,
+      "total_pts": 72.8,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ntgyhqg6hq7fanhhsqiw",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 5.8,
-        "fpor": -3.3875,
-        "trend_val": -1.1282,
-        "fpoe": -2.2593
+        "games_played": 9,
+        "weeks_scored": 6,
+        "fppg": 8.0889,
+        "fpor": -0.9111,
+        "trend_val": 0.0049,
+        "fpoe": -0.916
       },
       "injuries_off": {
-        "games_played": 5,
-        "fppg": 9.28,
-        "fpor": -1.4771,
-        "trend_val": -1.3926,
-        "fpoe": -0.0845
+        "games_played": 6,
+        "weeks_scored": 6,
+        "fppg": 12.1333,
+        "fpor": 1.2777,
+        "trend_val": -0.3618,
+        "fpoe": 1.6395
       }
     },
     {
@@ -4127,21 +4441,23 @@
       "player_name": "Ray Davis",
       "position": "RB",
       "nfl_team": "BUF",
-      "total_pts": 9.9,
+      "total_pts": 10.7,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xibwzhrl6q5xkgh3utug",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 1.2375,
-        "fpor": -7.0,
-        "trend_val": -1.1308,
-        "fpoe": -5.8692
+        "games_played": 9,
+        "weeks_scored": 7,
+        "fppg": 1.1889,
+        "fpor": -8.3811,
+        "trend_val": 0.0049,
+        "fpoe": -8.386
       },
       "injuries_off": {
-        "games_played": 7,
-        "fppg": 1.4143,
-        "fpor": -8.9857,
-        "trend_val": -1.3957,
-        "fpoe": -7.59
+        "games_played": 8,
+        "weeks_scored": 7,
+        "fppg": 1.3375,
+        "fpor": -9.2958,
+        "trend_val": -0.3623,
+        "fpoe": -8.9335
       }
     },
     {
@@ -4153,21 +4469,23 @@
       "player_name": "Kenyon Sadiq",
       "position": "TE",
       "nfl_team": "NYJ",
-      "total_pts": 2.7,
+      "total_pts": 46.1,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/UkikSXeZQXsp6GIaKORQOw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/09182026/42638.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 0.3,
-        "fpor": -8.0125,
-        "trend_val": -1.1334,
-        "fpoe": -6.8791
+        "games_played": 10,
+        "weeks_scored": 8,
+        "fppg": 4.61,
+        "fpor": -3.09,
+        "trend_val": 0.0048,
+        "fpoe": -3.0948
       },
       "injuries_off": {
-        "games_played": 1,
-        "fppg": 2.7,
-        "fpor": -5.9429,
-        "trend_val": -1.3988,
-        "fpoe": -4.5441
+        "games_played": 8,
+        "weeks_scored": 8,
+        "fppg": 5.7625,
+        "fpor": -2.7931,
+        "trend_val": -0.3627,
+        "fpoe": -2.4304
       }
     },
     {
@@ -4179,21 +4497,23 @@
       "player_name": "Aaron Rodgers",
       "position": "QB",
       "nfl_team": "PIT",
-      "total_pts": 118.14,
+      "total_pts": 133.76,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/Oj.vpAoZybhxtVc2aGTr6A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08202025/7200.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 14.7675,
-        "fpor": 2.4719,
-        "trend_val": -1.1358,
-        "fpoe": 3.6077
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.8622,
+        "fpor": 2.9689,
+        "trend_val": 0.0048,
+        "fpoe": 2.9641
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 14.7675,
-        "fpor": 0.0,
-        "trend_val": -1.4017,
-        "fpoe": 1.4017
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 14.8622,
+        "fpor": 0.9182,
+        "trend_val": -0.3631,
+        "fpoe": 1.2813
       }
     },
     {
@@ -4205,21 +4525,23 @@
       "player_name": "Evan McPherson",
       "position": "K",
       "nfl_team": "CIN",
-      "total_pts": 77.0,
+      "total_pts": 84.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/a.gGbSeP5d9HGqnqxc4e6A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/33537.1.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 9.625,
-        "fpor": 0.625,
-        "trend_val": -1.1382,
-        "fpoe": 1.7632
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.3333,
+        "fpor": 0.3333,
+        "trend_val": 0.0048,
+        "fpoe": 0.3285
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 9.625,
-        "fpor": 0.625,
-        "trend_val": -1.4046,
-        "fpoe": 2.0296
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 9.3333,
+        "fpor": 0.3333,
+        "trend_val": -0.3635,
+        "fpoe": 0.6968
       }
     },
     {
@@ -4231,21 +4553,23 @@
       "player_name": "Zach Charbonnet",
       "position": "RB",
       "nfl_team": "SEA",
-      "total_pts": 13.5,
-      "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cuuyog0lpxfaj0y0huvp",
+      "total_pts": 22.9,
+      "photo_url": "https://s.yimg.com/iu/api/res/1.2/ds39bFEU6VoBXxj_kl1Gpg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08072026/40075.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 1.5,
-        "fpor": -6.7375,
-        "trend_val": -1.1405,
-        "fpoe": -5.597
+        "games_played": 10,
+        "weeks_scored": 3,
+        "fppg": 2.29,
+        "fpor": -7.28,
+        "trend_val": 0.0048,
+        "fpoe": -7.2848
       },
       "injuries_off": {
-        "games_played": 2,
-        "fppg": 6.75,
-        "fpor": -3.65,
-        "trend_val": -1.4074,
-        "fpoe": -2.2426
+        "games_played": 3,
+        "weeks_scored": 3,
+        "fppg": 7.6333,
+        "fpor": -3.0,
+        "trend_val": -0.3638,
+        "fpoe": -2.6362
       }
     },
     {
@@ -4261,17 +4585,19 @@
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vcglg5vsgbiyggwibgy0",
       "injuries_on": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 8.0,
         "fpor": -1.0,
-        "trend_val": -1.1427,
-        "fpoe": 0.1427
+        "trend_val": 0.0048,
+        "fpoe": -1.0048
       },
       "injuries_off": {
         "games_played": 9,
+        "weeks_scored": 9,
         "fppg": 8.0,
         "fpor": -1.0,
-        "trend_val": -1.4101,
-        "fpoe": 0.4101
+        "trend_val": -0.3642,
+        "fpoe": -0.6358
       }
     },
     {
@@ -4283,21 +4609,23 @@
       "player_name": "Steelers",
       "position": "DEF",
       "nfl_team": "PIT",
-      "total_pts": 103.0,
+      "total_pts": 114.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 12.875,
-        "fpor": 7.5,
-        "trend_val": -1.1449,
-        "fpoe": 8.6449
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 12.6667,
+        "fpor": 6.8889,
+        "trend_val": 0.0047,
+        "fpoe": 6.8842
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 12.875,
-        "fpor": 7.5,
-        "trend_val": -1.4127,
-        "fpoe": 8.9127
+        "games_played": 9,
+        "weeks_scored": 8,
+        "fppg": 12.6667,
+        "fpor": 6.8889,
+        "trend_val": -0.3645,
+        "fpoe": 7.2534
       }
     },
     {
@@ -4312,18 +4640,20 @@
       "total_pts": 65.0,
       "photo_url": "https://s.yimg.com/iu/api/res/1.2/drRfrYZU6.gqEiMhBwX0og--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/41988.1.png",
       "injuries_on": {
-        "games_played": 9,
-        "fppg": 7.2222,
-        "fpor": -1.7778,
-        "trend_val": -1.147,
-        "fpoe": -0.6308
+        "games_played": 10,
+        "weeks_scored": 8,
+        "fppg": 6.5,
+        "fpor": -2.5,
+        "trend_val": 0.0047,
+        "fpoe": -2.5047
       },
       "injuries_off": {
         "games_played": 8,
+        "weeks_scored": 8,
         "fppg": 8.125,
         "fpor": -0.875,
-        "trend_val": -1.4152,
-        "fpoe": 0.5402
+        "trend_val": -0.3648,
+        "fpoe": -0.5102
       }
     },
     {
@@ -4335,21 +4665,23 @@
       "player_name": "Jaguars",
       "position": "DEF",
       "nfl_team": "JAX",
-      "total_pts": 71.0,
+      "total_pts": 118.0,
       "photo_url": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 8.875,
-        "fpor": 3.5,
-        "trend_val": -1.149,
-        "fpoe": 4.649
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.1111,
+        "fpor": 7.3333,
+        "trend_val": 0.0047,
+        "fpoe": 7.3286
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 8.875,
-        "fpor": 3.5,
-        "trend_val": -1.4177,
-        "fpoe": 4.9177
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 13.1111,
+        "fpor": 7.3333,
+        "trend_val": -0.3652,
+        "fpoe": 7.6985
       }
     },
     {
@@ -4361,21 +4693,23 @@
       "player_name": "Brenton Strange",
       "position": "TE",
       "nfl_team": "JAX",
-      "total_pts": 56.6,
+      "total_pts": 64.5,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/devxzxwf1sfficgncggm",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 7.075,
-        "fpor": -1.2375,
-        "trend_val": -1.151,
-        "fpoe": -0.0865
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 7.1667,
+        "fpor": -0.5333,
+        "trend_val": 0.0047,
+        "fpoe": -0.538
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 7.075,
-        "fpor": -1.5679,
-        "trend_val": -1.4201,
-        "fpoe": -0.1478
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 7.1667,
+        "fpor": -1.3889,
+        "trend_val": -0.3654,
+        "fpoe": -1.0235
       }
     },
     {
@@ -4387,21 +4721,23 @@
       "player_name": "Dalton Schultz",
       "position": "TE",
       "nfl_team": "HOU",
-      "total_pts": 54.9,
+      "total_pts": 62.5,
       "photo_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ym8sbkev8l4scnrc0vd8",
       "injuries_on": {
-        "games_played": 8,
-        "fppg": 6.8625,
-        "fpor": -1.45,
-        "trend_val": -1.1529,
-        "fpoe": -0.2971
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 6.9444,
+        "fpor": -0.7556,
+        "trend_val": 0.0047,
+        "fpoe": -0.7603
       },
       "injuries_off": {
-        "games_played": 8,
-        "fppg": 6.8625,
-        "fpor": -1.7804,
-        "trend_val": -1.4225,
-        "fpoe": -0.3579
+        "games_played": 9,
+        "weeks_scored": 9,
+        "fppg": 6.9444,
+        "fpor": -1.6112,
+        "trend_val": -0.3657,
+        "fpoe": -1.2455
       }
     }
   ]

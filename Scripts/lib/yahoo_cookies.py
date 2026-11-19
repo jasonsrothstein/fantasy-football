@@ -409,6 +409,54 @@ def get_all_players(
     return all_players
 
 
+def get_player_weekly_pts(
+    session: "YahooCookieSession",
+    game_key: str,
+    league_id: str,
+    player_ids: list,
+    week: int,
+    batch_size: int = 25,
+) -> dict:
+    """
+    Return {yahoo_id (str): fantasy_pts (float)} for a list of player IDs in
+    a given week, using Yahoo's players/stats endpoint.  Batches requests to
+    stay within Yahoo's URL-length limits.
+    """
+    result: dict = {}
+    for i in range(0, len(player_ids), batch_size):
+        batch = player_ids[i : i + batch_size]
+        keys_str = ",".join(f"{game_key}.p.{pid}" for pid in batch)
+        url = (
+            f"{_BASE}/league/{game_key}.l.{league_id}"
+            f"/players;player_keys={keys_str}/stats;type=week;week={week}"
+        )
+        try:
+            data = session.get(url)
+            players_raw = data["fantasy_content"]["league"][1]["players"]
+            count = int(players_raw.get("count", 0))
+            for j in range(count):
+                try:
+                    p = players_raw[str(j)]["player"]
+                    pid = ""
+                    for item in p[0]:
+                        if isinstance(item, dict) and "player_id" in item:
+                            pid = str(item["player_id"])
+                            break
+                    pts = 0.0
+                    if len(p) > 1 and "player_points" in p[1]:
+                        pts = float(p[1]["player_points"].get("total", 0))
+                    if pid:
+                        result[pid] = pts
+                except (KeyError, IndexError, TypeError):
+                    continue
+        except Exception as exc:
+            log.warning(
+                "get_player_weekly_pts week=%d batch %d–%d: %s",
+                week, i, i + batch_size, exc,
+            )
+    return result
+
+
 def get_draft_results(
     session: "YahooCookieSession",
     game_key: str,

@@ -213,6 +213,68 @@ def fetch_draft(oauth, game_key: str, league_id: str, season: int, skip: bool) -
     return picks
 
 
+def draft_stats_path(season: int) -> Path:
+    return data_root(season) / "draft_player_stats.json"
+
+
+def fetch_draft_player_stats(
+    oauth, game_key: str, league_id: str,
+    season: int, current_week: int, skip: bool,
+) -> dict:
+    """
+    For every drafted player, fetch their fantasy points from Yahoo's
+    /players/stats endpoint for each week 1..current_week, regardless of
+    roster status.  Merges with any previously cached data so incremental
+    runs only fetch new weeks.
+
+    Saves Data/{season}/draft_player_stats.json as:
+        { yahoo_id: { "1": pts, "2": pts, ... } }
+    """
+    p = draft_stats_path(season)
+    cached: dict = _load(p) if p.exists() else {}
+
+    dp = draft_path(season)
+    if not dp.exists():
+        log.warning("draft_player_stats: draft.json not found — run --fetch-draft first")
+        return cached
+
+    draft_picks = _load(dp)
+    player_ids  = [str(pick["player_id"]) for pick in draft_picks if pick.get("player_id")]
+
+    # Determine which weeks still need fetching.
+    fetched_weeks: set = set()
+    if cached:
+        # A week is fully cached if every drafted player has an entry for it.
+        for wk in range(1, current_week + 1):
+            wk_str = str(wk)
+            if all(wk_str in cached.get(pid, {}) for pid in player_ids):
+                fetched_weeks.add(wk)
+
+    weeks_needed = [w for w in range(1, current_week + 1) if w not in fetched_weeks]
+    if skip and not weeks_needed:
+        log.info("draft_player_stats: all weeks cached (%s)", p)
+        return cached
+
+    if not weeks_needed:
+        weeks_needed = list(range(1, current_week + 1))
+
+    log.info(
+        "Fetching draft player stats for %d players × weeks %s …",
+        len(player_ids), weeks_needed,
+    )
+    for week in weeks_needed:
+        pts_map = yahoo.get_player_weekly_pts(
+            oauth, game_key, league_id, player_ids, week
+        )
+        for pid, pts in pts_map.items():
+            cached.setdefault(pid, {})[str(week)] = pts
+        log.info("  Week %d: got pts for %d / %d players", week, len(pts_map), len(player_ids))
+
+    _save(p, cached)
+    log.info("Saved draft player stats → %s  (%d players)", p, len(cached))
+    return cached
+
+
 def all_players_path(season: int) -> Path:
     return data_root(season) / "yahoo_all_players.json"
 
@@ -266,6 +328,10 @@ def main() -> None:
     ap.add_argument("--fetch-draft", action="store_true",
                     help="Fetch league draft results and save to "
                          "Data/{season}/draft.json")
+    ap.add_argument("--fetch-draft-stats", action="store_true",
+                    help="Fetch per-week fantasy points for all drafted players "
+                         "(regardless of roster status) and save to "
+                         "Data/{season}/draft_player_stats.json")
     ap.add_argument("--no-yahoo", action="store_true",
                     help="Skip Yahoo fetching (only fetch ESPN data)")
     ap.add_argument("--no-espn",  action="store_true",
@@ -316,6 +382,12 @@ def main() -> None:
 
         if args.fetch_draft:
             fetch_draft(oauth, game_key, args.league, args.season, skip)
+
+        if args.fetch_draft_stats:
+            # current_week = highest week in the requested range
+            fetch_draft_player_stats(
+                oauth, game_key, args.league, args.season, max(weeks), skip
+            )
 
         log.info("Yahoo fetch complete.")
 

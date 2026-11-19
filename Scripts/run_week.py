@@ -223,10 +223,28 @@ def main() -> None:
                 f"Build timeline  week {week}",
             )
 
+    # ── fetch draft player stats (once, after all roster fetches) ───────
+    # Fetches per-week fantasy points directly from Yahoo for every drafted
+    # player, regardless of whether they're currently on a roster.  This fills
+    # in gaps for players who were dropped/waived mid-season.
+    # Skipped in --only-html and --skip-fetch modes.
+    draft_json = DATA / str(season) / "draft.json"
+    if not args.only_html and not args.skip_fetch and draft_json.exists():
+        run(
+            [
+                sys.executable, SCRIPTS / "fetch_season.py",
+                "--season",            str(season),
+                "--league",            str(league),
+                "--weeks",             str(target_week),
+                "--fetch-draft-stats",
+                "--skip-existing",
+            ],
+            f"Fetch draft player stats  (weeks 1–{target_week})",
+        )
+
     # ── build draft analysis (once, after all timelines) ─────────────
     # player_scores.json is now fully built, so build_draft_analysis.py
     # can read it safely.  Skipped in --only-html mode (data-build step).
-    draft_json = DATA / str(season) / "draft.json"
     if args.only_html:
         print(
             f"\n  [draft analysis] Skipped in --only-html mode "

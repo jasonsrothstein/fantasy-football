@@ -59,6 +59,7 @@ REPLACEMENT_RANK: dict[str, int] = {
 
 POSITIONS = set(REPLACEMENT_RANK.keys())
 
+
 # Yahoo slot indicators that are NOT real positions
 _SLOT_INDICATORS = {"BN", "IR", "NA", "Q/W/R/T", "W/R/T", "W/R", "Q/W"}
 _POS_REMAP = {"PK": "K", "LA": "LAR"}  # Yahoo sometimes uses PK for kicker
@@ -161,12 +162,14 @@ def load_rostered_players(season: int, yahoo_all: dict) -> dict[str, dict]:
 
 def load_weekly_pts(season: int) -> tuple[dict[str, dict[int, float]], dict[str, str]]:
     """
-    Return ({yahoo_id: {week: pts}}, {yahoo_id: image_url}) from player_scores.json.
-    The image_url is the most-recently-seen NFL CDN headshot URL per player.
+    Return ({yahoo_id: {week: pts}}, {yahoo_id: image_url}) from player_scores.json,
+    supplemented by draft_player_stats.json (per-week Yahoo stats for all drafted
+    players, regardless of roster status).  The draft stats fill in weeks where a
+    drafted player was on waivers and therefore absent from player_scores.json.
     """
     path = DATA / str(season) / "player_scores.json"
     raw  = _load(path)
-    pts:   dict[str, dict[int, float]] = {}
+    pts:    dict[str, dict[int, float]] = {}
     photos: dict[str, str] = {}
     for wk_str, pos_data in raw.items():
         wk = int(wk_str)
@@ -178,6 +181,28 @@ def load_weekly_pts(season: int) -> tuple[dict[str, dict[int, float]], dict[str,
                     url = p.get("image_url", "")
                     if url:
                         photos[pid] = url
+
+    # Merge draft_player_stats.json — fills gaps for dropped/waived players.
+    # Only fills in weeks that are MISSING from player_scores (don't overwrite
+    # roster data, which may carry additional context like image_url).
+    draft_stats_path = DATA / str(season) / "draft_player_stats.json"
+    if draft_stats_path.exists():
+        draft_raw: dict = _load(draft_stats_path)
+        filled = 0
+        for pid, wk_map in draft_raw.items():
+            for wk_str, p in wk_map.items():
+                wk = int(wk_str)
+                if wk not in pts.get(pid, {}):
+                    pts.setdefault(pid, {})[wk] = float(p)
+                    filled += 1
+        if filled:
+            log.info("draft_player_stats: filled %d missing player-week entries", filled)
+    else:
+        log.info(
+            "draft_player_stats.json not found — run fetch_season.py "
+            "--fetch-draft-stats for complete waived-player coverage"
+        )
+
     return pts, photos
 
 
@@ -235,7 +260,9 @@ def load_nflverse_played_weeks(
             if yahoo_id:
                 played.setdefault(yahoo_id, set()).add(int(row["week"]))
 
-        log.info("nflverse played-weeks: %d players mapped", len(played))
+        max_nfl_week = max((w for s in played.values() for w in s), default=0)
+        log.info("nflverse played-weeks: %d players mapped (data through week %d)",
+                 len(played), max_nfl_week)
         return played
     except Exception as exc:
         log.warning("Could not load nflverse player_stats: %s", exc)
@@ -252,7 +279,12 @@ def compute_fppg(
     bye_weeks: dict[str, set[int]],
     nfl_played: dict[str, set[int]],
     mode: str,
-) -> tuple[float, int]:
+) -> tuple[float, int, int]:
+    """Return (fppg, games_played, weeks_scored).
+
+    weeks_scored = number of weeks with pts data in player_scores.json — a
+    data-quality indicator.  If weeks_scored < MIN_DATA_WEEKS the FPPG/FPOR
+    is unreliable (player was on waivers for most of the season)."""
     """
     Return (fppg, games_played).
 
@@ -268,6 +300,11 @@ def compute_fppg(
     nflv_team = _to_nflverse_team(info.get("nfl_team", ""))
     team_byes = {w for w in bye_weeks.get(nflv_team, set()) if w <= current_week}
 
+    # weeks_scored: weeks with any pts data — data-quality indicator.
+    # A player on waivers most of the season will have low weeks_scored.
+    pts_weeks    = {w for w in wk_pts if w <= current_week and wk_pts[w] > 0}
+    weeks_scored = len(pts_weeks)
+
     if mode == "injuries_on":
         games = max(1, current_week - len(team_byes))
     else:
@@ -275,15 +312,19 @@ def compute_fppg(
         if pos == "DEF":
             games = max(1, current_week - len(team_byes))
         else:
+            # Weeks where the player scored fantasy points are a guaranteed lower
+            # bound on games played (you can't score without playing).  This guards
+            # against stale nflverse data that only covers early weeks of the season:
+            # if nflverse shows 3 active weeks but the player scored in 9, we use 9.
             active_weeks = {w for w in nfl_played.get(pid, set()) if w <= current_week}
             if active_weeks:
-                games = len(active_weeks)
+                games = max(len(active_weeks), weeks_scored)
             else:
-                # Fallback: weeks with pts > 0 (omits true 0-pt active weeks)
-                games = max(1, len({w for w in wk_pts if w <= current_week and wk_pts[w] > 0}))
+                # Complete fallback: weeks with pts > 0
+                games = max(1, weeks_scored)
 
     fppg = round(total_pts / games, 4) if games > 0 else 0.0
-    return fppg, games
+    return fppg, games, weeks_scored
 
 
 # ── Exponential trendline fitting (numpy only, no scipy) ──────────────────────
@@ -376,10 +417,11 @@ def build(season: int, current_week: int) -> dict:
             "total_pts": round(total_pts, 2),
         }
         for mode in ("injuries_on", "injuries_off"):
-            fppg, games = compute_fppg(
+            fppg, games, weeks_scored = compute_fppg(
                 pid, info, pts_by_week, current_week, bye_weeks, nfl_played, mode
             )
-            entry[mode] = {"fppg": fppg, "games_played": games}
+            entry[mode] = {"fppg": fppg, "games_played": games,
+                           "weeks_scored": weeks_scored}
         player_out[pid] = entry
 
     # ── Step 2: Replacement-level FPPG per position ───────────────────────
@@ -469,9 +511,10 @@ def build(season: int, current_week: int) -> dict:
         }
 
         for mode in ("injuries_on", "injuries_off"):
-            mode_data = entry.get(mode, {})
-            fpor      = mode_data.get("fpor")
-            params    = trendline_params.get(mode)
+            mode_data    = entry.get(mode, {})
+            fpor         = mode_data.get("fpor")
+            weeks_scored = mode_data.get("weeks_scored", 0)
+            params       = trendline_params.get(mode)
 
             if fpor is not None and params:
                 p = (params["a"], params["b"], params["c"])
@@ -483,6 +526,7 @@ def build(season: int, current_week: int) -> dict:
 
             pick_out[mode] = {
                 "games_played": mode_data.get("games_played", 0),
+                "weeks_scored": weeks_scored,
                 "fppg":         mode_data.get("fppg", 0.0),
                 "fpor":         fpor if fpor is not None else 0.0,
                 "trend_val":    tv,

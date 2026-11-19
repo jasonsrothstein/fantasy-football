@@ -896,6 +896,35 @@ _HTML = """\
     /* Suppress Plotly's built-in hover label — replaced by a custom tooltip */
     #history-chart .hovertext {{ display: none !important; }}
     #history-logos {{ position: absolute; inset: 0; pointer-events: none; }}
+    /* ── Bar chart race ─────────────────────────────────────────────── */
+    #history-bar-race {{
+      position: absolute; inset: 0;
+      display: none;
+    }}
+    #history-br-chart {{ width: 100%; height: 100%; }}
+    #history-br-logos {{
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }}
+    #history-br-logos img {{
+      position: absolute;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      border: 2px solid #1a2332;
+    }}
+    /* Text stroke so white labels stay legible on light-colored bars */
+    #history-br-chart text {{
+      paint-order: stroke fill;
+      stroke: rgba(0,0,0,0.6);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }}
+    /* ─────────────────────────────────────────────────────────────── */
     #history-logos img {{
       position: absolute;
       width: 24px; height: 24px;
@@ -1496,6 +1525,7 @@ _HTML = """\
       let animTimer_id  = null;
       let animRunning   = false;
       let zoomed        = false;
+      let barRaceMode   = false;
 
       // ── Build HTML ──────────────────────────────────────────────────────
       const wrap = document.getElementById('history-wrap');
@@ -1504,17 +1534,28 @@ _HTML = """\
           <h2 id="history-title">Standings Over Time</h2>
           <button class="history-play-btn" id="history-play-btn">▶ Play</button>
           <button class="history-play-btn" id="history-zoom-btn">⤢ Zoom</button>
+          <button class="history-play-btn" id="history-bar-btn">▦ Bar Race</button>
         </div>
         <div class="history-chart-container">
           <div id="history-chart"></div>
           <div id="history-logos"></div>
+          <div id="history-bar-race"><div id="history-br-chart"></div><div id="history-br-logos"></div></div>
+        </div>
+        <div id="history-br-controls" style="display:none;margin-top:0.55rem">
+          <div id="history-br-week-btns" class="lb-week-btns"></div>
         </div>`;
 
-      const chartDiv = document.getElementById('history-chart');
-      const logosDiv = document.getElementById('history-logos');
-      const playBtn  = document.getElementById('history-play-btn');
-      const zoomBtn  = document.getElementById('history-zoom-btn');
-      const titleEl  = document.getElementById('history-title');
+      const chartDiv      = document.getElementById('history-chart');
+      const logosDiv      = document.getElementById('history-logos');
+      const barRaceDiv    = document.getElementById('history-bar-race');
+      const brChartDiv    = document.getElementById('history-br-chart');
+      const brLogosDiv    = document.getElementById('history-br-logos');
+      const brControlsDiv = document.getElementById('history-br-controls');
+      const brWeekBtnsDiv = document.getElementById('history-br-week-btns');
+      const playBtn       = document.getElementById('history-play-btn');
+      const zoomBtn    = document.getElementById('history-zoom-btn');
+      const barBtn     = document.getElementById('history-bar-btn');
+      const titleEl    = document.getElementById('history-title');
 
       // ── Helpers ─────────────────────────────────────────────────────────
       function getVal(name, wk) {{
@@ -1657,6 +1698,263 @@ _HTML = """\
         }});
       }}
 
+      // ── Bar Race (Plotly, matching Player Leaderboard style) ────────────
+      const BR_STEP_MS  = 2600;   // ms per week transition — same as Leaderboard
+      const BR_PAUSE_MS = 400;    // ms hold between weeks
+      const BR_BAR_W    = 0.60;   // bar height in rank units
+      const BR_OFF_Y    = teamNames.length + 1.5;  // off-screen rank (below chart)
+      const brLogoEls   = {{}};
+      let   brAnimReq   = null;
+      let   brPlayed    = false;
+
+      function brEaseInOut(t) {{ return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }}
+
+      // Format a value for display inside the bar
+      function fmtBRVal(val) {{
+        if (currentMetric === 'etew') return Math.round(val).toString();
+        return parseFloat(val.toFixed(1)).toString();
+      }}
+
+      // Returns mapping of name → rank/pts for all teams at a given week (0 = virtual origin)
+      function brStateAt(week) {{
+        const m = METRICS[currentMetric];
+        const teamVals = teamNames.map(name => ({{
+          name,
+          pts: (week === 0) ? 0 : (getVal(name, week) ?? 0),
+        }}));
+        teamVals.sort((a, b) => m.invert ? a.pts - b.pts : b.pts - a.pts);
+        const s = {{}};
+        teamVals.forEach((tv, i) => {{ s[tv.name] = {{ rank: i + 1, pts: tv.pts }}; }});
+        return s;
+      }}
+
+      // Build/reuse logo <img> elements in brLogosDiv
+      function ensureBRLogos() {{
+        teamNames.forEach(name => {{
+          if (brLogoEls[name]) return;
+          const img = document.createElement('img');
+          img.style.display = 'none';
+          // Initials fallback
+          const parts = name.trim().split(/[ \t]+/);
+          const ini = parts.length >= 2
+            ? (parts[0][0] || '') + (parts[parts.length-1][0] || '')
+            : (parts[0] || '?').slice(0, 2);
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><circle cx="14" cy="14" r="14" fill="#2d3a4f"/><text x="14" y="19" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e6edf3">${{ini.toUpperCase()}}</text></svg>`;
+          const fb = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+          // Find logo URL from histData
+          let found = false;
+          for (const w of weeks) {{
+            const row = (histData[String(w)] || []).find(r => r.team_name === name);
+            if (row && row.logo) {{ img.src = row.logo; img.onerror = () => {{ img.src = fb; }}; found = true; break; }}
+          }}
+          if (!found) img.src = fb;
+          brLogosDiv.appendChild(img);
+          brLogoEls[name] = img;
+        }});
+      }}
+
+      // Position team logos at the right end of each bar
+      function positionBRLogos(endpoints) {{
+        const fl = brChartDiv._fullLayout;
+        if (!fl) return;
+        const xa = fl.xaxis, ya = fl.yaxis;
+        const cR = brChartDiv.getBoundingClientRect();
+        const pR = brLogosDiv.parentElement.getBoundingClientRect();
+        Object.values(brLogoEls).forEach(el => {{ el.style.display = 'none'; }});
+        Object.entries(endpoints).forEach(([name, {{x, y}}]) => {{
+          const el = brLogoEls[name];
+          if (!el) return;
+          try {{
+            const px = xa.l2p(x) + xa._offset + (cR.left - pR.left);
+            const py = ya.l2p(y) + ya._offset + (cR.top  - pR.top);
+            el.style.left = px + 'px';
+            el.style.top  = py + 'px';
+            el.style.backgroundColor = teamColor[name] || '#58a6ff';
+            el.style.display = '';
+          }} catch(_) {{}}
+        }});
+      }}
+
+      // Build Plotly bar traces for a lerp-state {{name: {{rank, pts}}}}
+      function brBuildTraces(lerpState) {{
+        return Object.entries(lerpState).map(([name, {{rank, pts}}]) => {{
+          const color = teamColor[name] || '#58a6ff';
+          const valStr = pts >= 0.05 ? '  ' + fmtBRVal(pts) : '';
+          return {{
+            type: 'bar', orientation: 'h',
+            y: [rank], x: [pts], width: [BR_BAR_W], base: [0],
+            text: [name + valStr],
+            textposition: 'inside', insidetextanchor: 'start',
+            textfont: {{ color: '#fff', size: 11, family: 'Segoe UI,system-ui,sans-serif' }},
+            marker: {{ color: color, opacity: 0.88, line: {{ color: '#0d1117', width: 1 }} }},
+            hovertemplate: '<b>' + name + '</b><br>' + fmtBRVal(pts) + '<extra></extra>',
+            showlegend: false,
+            cliponaxis: true,
+          }};
+        }});
+      }}
+
+      // Plotly layout for the bar race
+      function brLayout(xMax) {{
+        return {{
+          paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+          margin: {{ t: 6, b: 36, l: 8, r: 8 }},
+          font: {{ color: '#8b949e', family: 'Segoe UI,system-ui,sans-serif', size: 11 }},
+          showlegend: false, barmode: 'overlay',
+          xaxis: {{
+            gridcolor: '#2d3a4f', linecolor: '#2d3a4f',
+            range: [0, Math.max(xMax * 1.12, 1)],
+            tickformat: '.0f',
+            title: {{ text: METRICS[currentMetric].yTitle, font: {{ size: 10 }} }},
+          }},
+          yaxis: {{
+            type: 'linear',
+            range: [teamNames.length + 0.7, 0.3],
+            tickvals: [], showticklabels: false,
+            gridcolor: 'rgba(0,0,0,0)', zeroline: false, fixedrange: true,
+          }},
+          hovermode: 'closest',
+        }};
+      }}
+
+      // Static render of bar race up to a given week
+      function renderBR(upToWk) {{
+        if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+        ensureBRLogos();
+        const state  = brStateAt(upToWk);
+        const xMax   = Math.max(...Object.values(state).map(s => s.pts), 1);
+        const traces = brBuildTraces(state);
+        Plotly.react(brChartDiv, traces, brLayout(xMax), {{ responsive: true, displayModeBar: false }})
+          .then(() => {{
+            const ep = {{}};
+            Object.entries(state).forEach(([name, {{rank, pts}}]) => {{
+              ep[name] = {{ x: pts, y: rank }};
+            }});
+            positionBRLogos(ep);
+          }});
+        playBtn.textContent = (brPlayed && upToWk >= maxWeek) ? '\u21ba Replay' : '\u25b6 Play';
+        syncBRWeekBtn(upToWk);
+      }}
+
+      // Animated bar race from week 1 → maxWeek
+      function startBRAnim() {{
+        if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+        ensureBRLogos();
+        playBtn.textContent = '\u25fc Stop';
+
+        // Pre-compute all week states
+        const weekStates = {{}};
+        const s1 = brStateAt(weeks[0]);
+        // Virtual origin: same rank order as week 1, all pts=0
+        const s0 = {{}};
+        Object.entries(s1).forEach(([n, {{rank}}]) => {{ s0[n] = {{ rank, pts: 0 }}; }});
+        weekStates[0] = s0;
+        weeks.forEach(w => {{ weekStates[w] = brStateAt(w); }});
+
+        // Build steps: [0→wk1, wk1→wk2, ..., wk(n-1)→wkN]
+        function buildStep(fromWk, toWk) {{
+          const from = weekStates[fromWk], to = weekStates[toWk];
+          const names = new Set([...Object.keys(from), ...Object.keys(to)]);
+          const ff = {{}}, tf = {{}};
+          names.forEach(n => {{
+            ff[n] = from[n] || {{ rank: BR_OFF_Y, pts: 0 }};
+            tf[n] = to[n]   || {{ rank: BR_OFF_Y, pts: (getVal(n, toWk) ?? 0) }};
+          }});
+          return {{
+            ff, tf,
+            toWk,
+            fromXMax: Math.max(...Object.values(from).map(s => s.pts), 1),
+            toXMax:   Math.max(...Object.values(to).map(s => s.pts),   1),
+          }};
+        }}
+
+        const steps = [
+          buildStep(0, weeks[0]),
+          ...weeks.slice(0, -1).map((w, i) => buildStep(w, weeks[i+1])),
+        ];
+
+        let stepIdx  = 0;
+        let stepStart = null;
+        let phase     = 'anim';
+        let pauseUntil = 0;
+
+        // Show origin frame
+        Plotly.react(brChartDiv, brBuildTraces(s0), brLayout(steps[0].fromXMax),
+                     {{ responsive: true, displayModeBar: false }})
+          .then(() => {{
+            positionBRLogos({{}});
+            brAnimReq = requestAnimationFrame(frame);
+          }});
+
+        function frame(now) {{
+          if (phase === 'pause') {{
+            if (now < pauseUntil) {{ brAnimReq = requestAnimationFrame(frame); return; }}
+            phase = 'anim'; stepStart = null;
+          }}
+          if (stepStart === null) stepStart = now;
+          const rawT = Math.min((now - stepStart) / BR_STEP_MS, 1);
+          const te   = brEaseInOut(rawT);
+
+          const {{ff, tf, toWk, fromXMax, toXMax}} = steps[stepIdx];
+          const xMax = fromXMax + rawT * (toXMax - fromXMax);
+
+          const ls = {{}};
+          Object.keys(ff).forEach(name => {{
+            const f = ff[name], t2 = tf[name];
+            const lRank = f.rank + te   * (t2.rank - f.rank);
+            const lPts  = f.pts  + rawT * (t2.pts  - f.pts);
+            if (lRank <= teamNames.length + 1.1) ls[name] = {{ rank: lRank, pts: lPts }};
+          }});
+
+          const snapLS = Object.assign({{}}, ls);
+          Plotly.react(brChartDiv, brBuildTraces(ls), brLayout(xMax),
+                       {{ responsive: true, displayModeBar: false }})
+            .then(() => {{
+              const ep = {{}};
+              Object.entries(snapLS).forEach(([name, {{rank, pts}}]) => {{
+                if (rank <= teamNames.length + 0.5) ep[name] = {{ x: pts, y: rank }};
+              }});
+              positionBRLogos(ep);
+            }});
+
+          if (rawT < 1) {{
+            brAnimReq = requestAnimationFrame(frame);
+          }} else {{
+            stepIdx++;
+            if (stepIdx < steps.length) {{
+              // Completed a week step — highlight the finished week button
+              syncBRWeekBtn(steps[stepIdx - 1].toWk);
+              phase      = 'pause';
+              pauseUntil = now + BR_PAUSE_MS;
+              brAnimReq  = requestAnimationFrame(frame);
+            }} else {{
+              brAnimReq = null;
+              brPlayed  = true;
+              renderBR(maxWeek);
+            }}
+          }}
+        }}
+      }}
+
+      // ── Week button helpers for bar race ───────────────────────────────
+      function syncBRWeekBtn(wk) {{
+        brWeekBtnsDiv.querySelectorAll('.lb-wbtn').forEach(b =>
+          b.classList.toggle('active', Number(b.dataset.week) === wk));
+      }}
+
+      // Populate week buttons (once)
+      weeks.forEach(wk => {{
+        const btn = document.createElement('button');
+        btn.className = 'lb-wbtn';
+        btn.dataset.week = wk;
+        btn.textContent = 'Wk ' + wk;
+        btn.addEventListener('click', () => {{
+          if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+          renderBR(wk);
+        }});
+        brWeekBtnsDiv.appendChild(btn);
+      }});
+
       // Compute endpoints from histData for a static week
       function endpointsForWeek(upToWeek) {{
         const m = METRICS[currentMetric];
@@ -1709,6 +2007,9 @@ _HTML = """\
           }});
           yRange = computeYRange(allY, /*floorZero=*/true);
         }}
+        // Update bar race (always, so data is ready when toggled on).
+        if (barRaceMode) renderBR(upToWeek);
+
         Plotly.react(chartDiv, traces, buildLayout(xMin, yRange, xRange), {{responsive:true,displayModeBar:false}})
           .then(() => {{
             positionLogos(endpointsForWeek(upToWeek));
@@ -1804,6 +2105,7 @@ _HTML = """\
       function stopAnim() {{
         if (animRAF_id)   {{ cancelAnimationFrame(animRAF_id); animRAF_id=null; }}
         if (animTimer_id) {{ clearTimeout(animTimer_id); animTimer_id=null; }}
+        if (brAnimReq)    {{ cancelAnimationFrame(brAnimReq); brAnimReq=null; }}
         animRunning = false;
       }}
 
@@ -1952,11 +2254,21 @@ _HTML = """\
 
       // ── Controls ────────────────────────────────────────────────────────
       playBtn.addEventListener('click', () => {{
-        if (animRunning) {{
-          stopAnim();
-          playBtn.textContent = '▶ Play';
+        if (barRaceMode) {{
+          if (brAnimReq) {{
+            cancelAnimationFrame(brAnimReq); brAnimReq = null;
+            playBtn.textContent = '\u21ba Replay';
+          }} else {{
+            brPlayed = false;
+            startBRAnim();
+          }}
         }} else {{
-          startAnim();
+          if (animRunning) {{
+            stopAnim();
+            playBtn.textContent = '\u25b6 Play';
+          }} else {{
+            startAnim();
+          }}
         }}
       }});
 
@@ -1972,7 +2284,39 @@ _HTML = """\
           zoomBtn.textContent = zoomed ? '↔ Full Scope' : 'Zoom to Fit';
         }}
       }}
+
+      // Show/hide bar race panel and line chart depending on barRaceMode.
+      function applyBarRaceMode() {{
+        if (barRaceMode) {{
+          chartDiv.style.display = 'none';
+          logosDiv.style.display = 'none';
+          barRaceDiv.style.display = 'block';
+          brControlsDiv.style.display = '';
+          barBtn.textContent = '\u25a6 Line Chart';
+          if (!animRunning) playBtn.textContent = '\u25b6 Play';
+        }} else {{
+          // Cancel any in-progress bar race animation
+          if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+          chartDiv.style.display = '';
+          logosDiv.style.display = '';
+          barRaceDiv.style.display = 'none';
+          brControlsDiv.style.display = 'none';
+          barBtn.textContent = '\u25a6 Bar Race';
+          if (!animRunning) playBtn.textContent = '\u25b6 Play';
+        }}
+      }}
+
+      function syncBarBtn() {{
+        if (currentMetric === 'record') {{
+          barBtn.style.display = 'none';
+          // If we were in bar race mode and switched to record, exit bar mode.
+          if (barRaceMode) {{ barRaceMode = false; applyBarRaceMode(); }}
+        }} else {{
+          barBtn.style.display = '';
+        }}
+      }}
       syncZoomBtn();   // initialise on page load
+      syncBarBtn();
 
       zoomBtn.addEventListener('click', () => {{
         zoomed = !zoomed;
@@ -1981,19 +2325,40 @@ _HTML = """\
         // If animating, the next frame will pick up the new zoomed value automatically
       }});
 
+      barBtn.addEventListener('click', () => {{
+        barRaceMode = !barRaceMode;
+        applyBarRaceMode();
+        if (barRaceMode) {{
+          // Show the final static state immediately when toggling on
+          renderBR(maxWeek);
+        }} else {{
+          // Restore line chart to current state
+          if (!animRunning) render(maxWeek);
+        }}
+      }});
+
       // Called by standings table column-header clicks
       window._updateHistoryChart = function(colKey) {{
         stopAnim();
-        playBtn.textContent = '▶ Play';
+        playBtn.textContent = '\u25b6 Play';
         // Pickles, team-name sort → show standings (rank)
         currentMetric = METRICS[colKey] ? colKey : 'record';
+        // Reset bar race played state so switching categories always shows Play
+        brPlayed = false;
         syncZoomBtn();
-        render(maxWeek);
+        syncBarBtn();
+        applyBarRaceMode();
+        if (barRaceMode) {{
+          renderBR(maxWeek);
+        }} else {{
+          render(maxWeek);
+        }}
       }};
 
       window.addEventListener('resize', () => positionLogos(endpointsForWeek(maxWeek)));
 
-      render(maxWeek);   // initial static render
+      applyBarRaceMode(); // ensure correct visibility on page load
+      render(maxWeek);    // initial static render
     }})();
 
     // ── X-axis: sequential play indices (dead time compressed out) ─────────
