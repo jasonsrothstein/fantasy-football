@@ -1227,6 +1227,11 @@ _HTML = """\
       <div class="da-pos-tabs" id="da-pos-tabs"></div>
       <div id="da-rankings"></div>
     </div>
+    <!-- Worst Value Draft Picks -->
+    <div class="da-card">
+      <div class="da-card-title">Worst Value Draft Picks</div>
+      <div id="da-worst-rankings"></div>
+    </div>
     <!-- Team Draft Grades -->
     <div class="da-card">
       <div class="da-card-title">Team Draft Grades (Sum of FPOE)</div>
@@ -1820,6 +1825,7 @@ _HTML = """\
       // Static render of bar race up to a given week
       function renderBR(upToWk) {{
         if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+        titleEl.textContent = METRICS[currentMetric].title;
         ensureBRLogos();
         const state  = brStateAt(upToWk);
         const xMax   = Math.max(...Object.values(state).map(s => s.pts), 1);
@@ -1839,6 +1845,7 @@ _HTML = """\
       // Animated bar race from week 1 → maxWeek
       function startBRAnim() {{
         if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+        titleEl.textContent = METRICS[currentMetric].title;
         ensureBRLogos();
         playBtn.textContent = '\u25fc Stop';
 
@@ -3506,6 +3513,7 @@ _HTML = """\
           document.querySelectorAll('.da-pos-tab').forEach(b => b.classList.remove('active'));
           allBtn.classList.add('active');
           renderRankings();
+          renderWorstRankings();
         }});
         tabDiv.appendChild(allBtn);
         // Per-position tabs
@@ -3521,6 +3529,7 @@ _HTML = """\
             document.querySelectorAll('.da-pos-tab').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderRankings();
+            renderWorstRankings();
           }});
           tabDiv.appendChild(btn);
         }});
@@ -3625,6 +3634,99 @@ _HTML = """\
         container.innerHTML = html;
       }}
 
+      // ── Worst Value Draft Picks ────────────────────────────────────────
+      // Same layout as Best Value but sorted ascending (lowest FPOE first),
+      // with tighter row limits: 10 for All, 5 per position.
+      function renderWorstRankings() {{
+        const container = document.getElementById('da-worst-rankings');
+        const filtered = currentPos === 'ALL'
+          ? da.picks
+          : da.picks.filter(p => p.position === currentPos);
+
+        const pospicks = filtered
+          .map(p => ({{ ...p, _fpoe: (p[currentMode] || {{}}).fpoe }}))
+          .filter(p => p._fpoe != null)
+          .sort((a, b) => a._fpoe - b._fpoe)   // ascending — worst first
+          .slice(0, currentPos === 'ALL' ? 10 : 5);
+
+        if (pospicks.length === 0) {{
+          container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">No data yet.</p>';
+          return;
+        }}
+
+        const showPos = currentPos === 'ALL';
+        const nPad = 'padding:0.35rem 1.1rem;';
+        let html = '<table class="da-table" style="table-layout:auto;width:100%"><thead><tr>' +
+          '<th style="white-space:nowrap;text-align:center;width:1%;' + nPad + '">#</th>' +
+          '<th style="white-space:nowrap">Player</th>' +
+          (showPos ? '<th style="white-space:nowrap;text-align:center;width:1%;' + nPad + '">Pos</th>' : '') +
+          '<th class="num" style="white-space:nowrap;text-align:center;width:1%;' + nPad + '">FPOE</th>' +
+          '<th class="num" style="white-space:nowrap;text-align:center;width:1%;' + nPad + '">Pick</th>' +
+          '<th style="white-space:nowrap">Drafted By</th>' +
+          '</tr></thead><tbody>';
+
+        pospicks.forEach(function(p, i) {{
+          const md   = p[currentMode] || {{}};
+          const fpoe = md.fpoe;
+          const cls  = fpoe >= 0 ? 'fpoe-pos' : 'fpoe-neg';
+          const posColor = POS_COLORS[p.position] || '#8b949e';
+          const posTag = showPos
+            ? '<td style="white-space:nowrap;text-align:center;' + nPad + '"><span style="background:' + posColor + '22;color:' + posColor +
+              ';border:1px solid ' + posColor + '55;border-radius:4px;' +
+              'padding:0.1rem 0.4rem;font-size:0.72rem;font-weight:600">' +
+              esc(p.position) + '</span></td>'
+            : '';
+
+          const NFL_COLORS = {{
+            ARI:'#97233F',ATL:'#A71930',BAL:'#241773',BUF:'#00338D',CAR:'#0085CA',
+            CHI:'#C83803',CIN:'#FB4F14',CLE:'#FF3C00',DAL:'#003594',DEN:'#FB4F14',
+            DET:'#0076B6',GB:'#203731',HOU:'#03202F',IND:'#002C5F',JAX:'#006778',
+            KC:'#E31837',LAC:'#0080C6',LAR:'#003594',LV:'#A5ACAF',MIA:'#008E97',
+            MIN:'#4F2683',NE:'#002244',NO:'#9F8958',NYG:'#0B2265',NYJ:'#125740',
+            PHI:'#004C54',PIT:'#FFB612',SEA:'#69BE28',SF:'#AA0000',TB:'#D50A0A',
+            TEN:'#4B92DB',WAS:'#5A1414',WSH:'#5A1414',
+          }};
+          let photo;
+          if (p.photo_url) {{
+            photo = '<img src="' + p.photo_url + '" loading="lazy"' +
+              ' style="width:28px;height:28px;border-radius:50%;object-fit:cover;' +
+              'flex-shrink:0;vertical-align:middle;margin-right:0.5rem;background:#2d3a4f">';
+          }} else {{
+            const bgCol = NFL_COLORS[p.nfl_team] || '#2d3a4f';
+            const ini   = (p.nfl_team || '??').slice(0, 3);
+            photo = '<span style="display:inline-flex;align-items:center;justify-content:center;' +
+              'width:28px;height:28px;border-radius:50%;background:' + bgCol + ';' +
+              'flex-shrink:0;vertical-align:middle;margin-right:0.5rem;' +
+              'font-size:7px;font-weight:700;color:#fff;letter-spacing:-0.5px">' +
+              ini + '</span>';
+          }}
+
+          const teamLogo = teamLogoMap[String(p.team_id)]
+            ? '<img src="' + teamLogoMap[String(p.team_id)] + '" style="width:22px;height:22px;' +
+              'border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:0.4rem;flex-shrink:0">'
+            : '';
+
+          const pickBadge = '<span style="font-weight:600;color:var(--text)">Rd&thinsp;' +
+            p.round + '</span><span style="color:var(--muted)"> · #' + p.pick + '</span>';
+
+          html += '<tr>' +
+            '<td style="color:var(--muted);font-size:0.8rem;white-space:nowrap;text-align:center;' + nPad + '">' + (i + 1) + '</td>' +
+            '<td style="white-space:nowrap">' +
+              photo +
+              '<span style="vertical-align:middle">' + esc(p.player_name) + '</span></td>' +
+            posTag +
+            '<td class="num ' + cls + '" style="white-space:nowrap;text-align:center;' + nPad + '">' + fmtFpoe(fpoe) + '</td>' +
+            '<td class="num" style="white-space:nowrap;text-align:center;' + nPad + '">' + pickBadge + '</td>' +
+            '<td style="white-space:nowrap">' + teamLogo +
+              '<span style="vertical-align:middle;font-size:0.85rem">' +
+              esc(p.team_name) + '</span></td>' +
+            '</tr>';
+        }});
+
+        html += '</tbody></table>';
+        container.innerHTML = html;
+      }}
+
       // ── Team draft grades ───────────────────────────────────────────────
       function renderTeamGrades() {{
         const teamTotals = {{}};
@@ -3682,6 +3784,7 @@ _HTML = """\
         renderScatter();
         buildPosTabs();
         renderRankings();
+        renderWorstRankings();
         renderTeamGrades();
       }}
 
@@ -3696,6 +3799,7 @@ _HTML = """\
       document.body.appendChild(s);
     }}
   </script>
+<!-- __SEEDING_SECTION__ -->
 </body>
 </html>
 """
@@ -3869,7 +3973,491 @@ def render_html(payload: dict, commentary: dict | None = None,
         data_json=data_json,
     )
     # Inject Plotly.js after .format() so its many { } chars don't interfere.
-    return html.replace("__PLOTLY_SCRIPT__", _plotly_script_tag(inline_plotly), 1)
+    html = html.replace("__PLOTLY_SCRIPT__", _plotly_script_tag(inline_plotly), 1)
+    # Inject seeding scenarios section (Week 13 only, computed after .format())
+    html = html.replace("<!-- __SEEDING_SECTION__ -->",
+                        _build_seeding_html(payload.get("week", 0)), 1)
+    return html
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Week 14 Seeding Scenarios — generated section (appears on Week 13 page only)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _build_seeding_html(week: int) -> str:
+    """Return the full HTML block for the Week 14 seeding scenarios section.
+    Returns empty string for any week other than 13."""
+    if week != 13:
+        return ""
+
+    import itertools as _it
+
+    # ── Static data ───────────────────────────────────────────────────────────
+    _BASE = {
+        "The Mania":                   {"wins": 8, "losses": 5, "pf": 1742.58},
+        "NoRtHwEsTeRn WaLk SiGn":     {"wins": 8, "losses": 5, "pf": 1633.58},
+        "Release the Rothstein Files": {"wins": 8, "losses": 5, "pf": 1521.06},
+        "Gettin Blitzed":              {"wins": 7, "losses": 6, "pf": 1544.54},
+        "Carrie's Quads":              {"wins": 7, "losses": 6, "pf": 1518.22},
+        "Fourth Down Syndrome":        {"wins": 7, "losses": 6, "pf": 1498.42},
+        "Island of Misfit Boys":       {"wins": 7, "losses": 6, "pf": 1409.70},
+        "Sandbaggers":                 {"wins": 6, "losses": 7, "pf": 1563.08},
+        "Tyrunt The Ball":             {"wins": 6, "losses": 7, "pf": 1455.66},
+        "Bla$tin A$$":                 {"wins": 6, "losses": 7, "pf": 1437.42},
+        "Mean Bean Disappointments":   {"wins": 4, "losses": 9, "pf": 1458.10},
+        "Jake the Dog":                {"wins": 4, "losses": 9, "pf": 1296.56},
+    }
+    _ORDER = [
+        "The Mania", "NoRtHwEsTeRn WaLk SiGn", "Release the Rothstein Files",
+        "Gettin Blitzed", "Carrie's Quads", "Fourth Down Syndrome",
+        "Island of Misfit Boys", "Sandbaggers", "Tyrunt The Ball",
+        "Bla$tin A$$", "Mean Bean Disappointments", "Jake the Dog",
+    ]
+    # (team_a, team_b) — outcome 0=A wins, 1=B wins
+    _MATCHUPS = [
+        ("The Mania",                   "NoRtHwEsTeRn WaLk SiGn"),
+        ("Release the Rothstein Files", "Fourth Down Syndrome"),
+        ("Gettin Blitzed",              "Tyrunt The Ball"),
+        ("Carrie's Quads",              "Sandbaggers"),
+        ("Island of Misfit Boys",       "Jake the Dog"),
+        ("Bla$tin A$$",                 "Mean Bean Disappointments"),
+    ]
+    _PF = 100          # tiebreaker gap threshold
+    _TOP = 6           # playoff seeds
+
+    # ── Computation helpers ───────────────────────────────────────────────────
+    def _apply(oc):
+        """oc: {(a,b): 0_or_1}. Returns sorted list of (name,wins,losses,pf)."""
+        rec = {n: dict(d) for n, d in _BASE.items()}
+        for (a, b), v in oc.items():
+            w, l = (a, b) if v == 0 else (b, a)
+            rec[w]["wins"] += 1; rec[l]["losses"] += 1
+        return sorted(rec.items(), key=lambda x: (-x[1]["wins"], -x[1]["pf"]))
+
+    def _h2h_winner(a, b, oc):
+        m = next((m for m in _MATCHUPS if set(m) == {a, b}), None)
+        if m is None:
+            return None
+        v = oc.get(m, oc.get((m[1], m[0])))
+        if v is None:
+            return None
+        return m[0] if v == 0 else m[1]
+
+    def _seed_range(name, standings, oc):
+        """Return (min_seed, max_seed) with PF uncertainty and h2h correction."""
+        t_wins = next(d["wins"] for n, d in standings if n == name)
+        my_pf  = _BASE[name]["pf"]
+        grp    = [(n, d) for n, d in standings if d["wins"] == t_wins]
+        if len(grp) == 1:
+            seed = next(i + 1 for i, (n, _) in enumerate(standings) if n == name)
+            return seed, seed
+        locked_above = locked_below = 0
+        for n, d in grp:
+            if n == name:
+                continue
+            o_pf = _BASE[n]["pf"]
+            winner = _h2h_winner(name, n, oc)
+            if winner is not None:
+                # They played each other and ended at the same record
+                if winner == name:
+                    if my_pf >= o_pf:
+                        locked_below += 1
+                    elif o_pf - my_pf >= _PF:
+                        locked_above += 1
+                else:
+                    if o_pf >= my_pf:
+                        locked_above += 1
+                    elif my_pf - o_pf >= _PF:
+                        locked_below += 1
+            else:
+                diff = o_pf - my_pf
+                if diff >= _PF:
+                    locked_above += 1
+                elif diff <= -_PF:
+                    locked_below += 1
+        better = sum(1 for _, d in standings if d["wins"] > t_wins)
+        return better + 1 + locked_above, better + len(grp) - locked_below
+
+    def _enum_scenarios(name, wins_game):
+        """Enumerate all 2^5 combos of other games.  Return dict (smin,smax)->[(mask,oc)]."""
+        my_m   = next(m for m in _MATCHUPS if name in m)
+        others = [m for m in _MATCHUPS if name not in m]
+        n      = len(others)
+        groups = {}
+        # oc value: 0 = team-A wins, 1 = team-B wins
+        # If name is team-A: wins_game → 0, loss → 1
+        # If name is team-B: wins_game → 1, loss → 0
+        my_result_win  = 0 if my_m[0] == name else 1
+        my_result_loss = 1 if my_m[0] == name else 0
+        for mask in range(1 << n):
+            oc = {my_m: my_result_win if wins_game else my_result_loss}
+            for i, m in enumerate(others):
+                oc[m] = (mask >> i) & 1
+            st = _apply(oc)
+            key = _seed_range(name, st, oc)
+            groups.setdefault(key, []).append((mask, oc, others))
+        return groups
+
+    def _fmt_seed(s):
+        return ["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"][s-1]
+
+    def _conditions(name, groups_entry):
+        """Given list of (mask, oc, others), return compact condition HTML."""
+        combos, others = [(m, o) for m, o, _ in groups_entry], groups_entry[0][2]
+        n = len(others)
+        total = 1 << n
+
+        # Guaranteed?
+        if len(combos) == total:
+            return "<em>No other conditions — guaranteed.</em>"
+
+        # Find required variables (fixed value across all combos in this group)
+        required = {}
+        for i, m in enumerate(others):
+            vals = [(mask >> i) & 1 for mask, _ in combos]
+            if all(v == vals[0] for v in vals):
+                required[m] = vals[0]
+
+        # For teams projected to go 6-8 or worse, the Bla$tin/MBD game is relevant
+        # (it affects 7-7 count above them).  For 7-7+ teams it truly has no impact.
+        _no_impact_teams = {"Bla$tin A$$", "Mean Bean Disappointments"}
+        _my_m_local = next(m for m in _MATCHUPS if name in m)
+        _sample_oc   = groups_entry[0][1]
+        _wins_game   = _sample_oc[_my_m_local] == (0 if _my_m_local[0] == name else 1)
+        _proj_wins   = _BASE[name]["wins"] + (1 if _wins_game else 0)
+        # Only suppress Blastin/MBD noise for teams going 7-7 or better
+        _no_impact = _no_impact_teams if _proj_wins >= 7 else set()
+
+        required = {m: v for m, v in required.items()
+                    if not all(t in _no_impact for t in m)}
+
+        # Build condition lines joined with AND
+        req_lines = []
+        for m, v in required.items():
+            winner = m[0] if v == 0 else m[1]
+            req_lines.append(f"<strong>{winner}</strong> wins their game")
+
+        free = [m for m in others if m not in required
+                and not all(t in _no_impact for t in m)]
+
+        lines = list(req_lines)
+
+        # For free variables with no required conditions:
+        # check for "any one of" patterns.
+        # Key: only flag a variable as "any_match" if it is RELEVANT,
+        # i.e. NOT both values of the variable satisfy "covers all other-free combos"
+        # (if both sides cover it, the variable is irrelevant to this seed range).
+        if free and not required:
+            any_match = []
+            for i, m in enumerate(others):
+                if m not in free:
+                    continue
+                other_free_idxs = [j for j, m2 in enumerate(others)
+                                   if m2 in free and m2 != m]
+                expected = 1 << len(other_free_idxs)
+                sub0 = [(mask, oc) for mask, oc in combos
+                        if ((mask >> i) & 1) == 0]
+                sub1 = [(mask, oc) for mask, oc in combos
+                        if ((mask >> i) & 1) == 1]
+                covers_0 = len(sub0) == expected
+                covers_1 = len(sub1) == expected
+                if covers_0 and covers_1:
+                    # Variable is irrelevant (both values cover all remaining free combos)
+                    continue
+                if covers_0:
+                    any_match.append(f"<strong>{m[0]}</strong> wins")
+                elif covers_1:
+                    any_match.append(f"<strong>{m[1]}</strong> wins")
+            if any_match:
+                if len(any_match) == 1:
+                    lines.append(any_match[0])
+                else:
+                    lines.append("Any one of: " + "; ".join(any_match))
+
+        if not lines:
+            # Try OR-split: find a variable i that divides the group into two
+            # sub-groups each with at least one required condition BEYOND i itself.
+            def _sub_req_excl(sub_combos, all_others, excl_i):
+                """Required vars in sub_combos, skipping the split-variable bit excl_i."""
+                req = {}
+                for j, m2 in enumerate(all_others):
+                    if j == excl_i:
+                        continue
+                    if all(t in _no_impact for t in m2):
+                        continue
+                    vals = [(mask >> j) & 1 for mask, _ in sub_combos]
+                    if vals and len(set(vals)) == 1:
+                        req[m2] = vals[0]
+                return req
+
+            split_done = False
+            # Sort: (informativeness DESC, index ASC)
+            # Include ALL variables in informativeness ranking (no _no_impact filter)
+            # so that games like Blastin/MBD correctly rank highest for lower teams.
+            # The _no_impact filter only applies to what gets DISPLAYED in conditions.
+            n_total = 1 << n
+            ranked_free = []
+            for i, m in enumerate(others):
+                n_v0 = sum(1 for mask, _ in combos if ((mask >> i) & 1) == 0)
+                p0 = n_v0 / (n_total / 2)
+                p1 = (len(combos) - n_v0) / (n_total / 2)
+                ranked_free.append((abs(p0 - p1), -i, i, m))  # -i so lower index sorts first
+            ranked_free.sort(reverse=True)
+
+            for _, _neg_i, i, m in ranked_free:
+                sub0 = [(mask, oc) for mask, oc in combos if ((mask >> i) & 1) == 0]
+                sub1 = [(mask, oc) for mask, oc in combos if ((mask >> i) & 1) == 1]
+                if not sub0 or not sub1:
+                    continue
+                req0 = _sub_req_excl(sub0, others, i)
+                req1 = _sub_req_excl(sub1, others, i)
+                # Both sub-groups need additional conditions (beyond just the split var)
+                if req0 and req1:
+                    sw0 = m[0]  # team A wins when bit=0
+                    sw1 = m[1]  # team B wins when bit=1
+                    def _fmt_path(sw, rd):
+                        parts = [f"<strong>{sw}</strong> wins"]
+                        for m2, v in rd.items():
+                            parts.append(f"<strong>{m2[0] if v==0 else m2[1]}</strong> wins")
+                        return " AND ".join(parts)
+                    c0 = _fmt_path(sw0, req0)
+                    c1 = _fmt_path(sw1, req1)
+                    lines.append(
+                        f'<span class="ss-cl">{c0}</span>'
+                        f'<span class="ss-or"> ·or· </span>'
+                        f'<span class="ss-cl">{c1}</span>'
+                    )
+                    split_done = True
+                    break
+
+            if not split_done:
+                # Last resort: list 2 most informative games (skip pure _no_impact ones
+                # unless they are actually the only relevant games)
+                top2 = []
+                for _, _, _, m_cand in ranked_free:
+                    if not all(t in _no_impact for t in m_cand):
+                        top2.append(m_cand)
+                    if len(top2) == 2:
+                        break
+                if not top2:
+                    top2 = [m for _, _, _, m in ranked_free[:2]]
+                gnames = " & ".join(
+                    f"{m[0].split()[0]} vs {m[1].split()[0]}" for m in top2
+                ) if top2 else "other results"
+                lines.append(f"<em>Varies by {gnames} outcomes</em>")
+
+        # Join with AND separator rendered at start of each subsequent line
+        if not lines:
+            return "<em>Multiple conditions apply.</em>"
+        parts = [f'<span class="ss-cl">{lines[0]}</span>']
+        for l in lines[1:]:
+            parts.append(
+                f'<span class="ss-and"> AND </span>'
+                f'<span class="ss-cl">{l}</span>'
+            )
+        return "<br>".join(parts)
+
+    def _pf_note(name, wins_game):
+        """Return a short HTML note about which same-record PF battles are live."""
+        my_m   = next(m for m in _MATCHUPS if name in m)
+        opp    = my_m[1] if my_m[0] == name else my_m[0]
+        new_w  = _BASE[name]["wins"] + (1 if wins_game else 0)
+        my_pf  = _BASE[name]["pf"]
+
+        # Collect all teams that COULD be at the same record
+        same_rec_candidates = []
+        for n2, d2 in _BASE.items():
+            if n2 == name:
+                continue
+            m2 = next((m for m in _MATCHUPS if n2 in m), None)
+            if m2 is None:
+                continue
+            # Check if n2 can end with new_w wins
+            w2 = d2["wins"]
+            can_reach = (w2 + 1 == new_w) or (w2 == new_w)
+            if can_reach:
+                gap = abs(d2["pf"] - my_pf)
+                direction = "leads" if d2["pf"] > my_pf else "trails"
+                same_rec_candidates.append((n2, d2["pf"], gap, direction))
+
+        # Filter to those with gap < _PF (live tiebreakers)
+        live = [(n2, pf2, gap, direction)
+                for n2, pf2, gap, direction in same_rec_candidates
+                if gap < _PF]
+
+        if not live:
+            return ""
+
+        parts = []
+        for n2, pf2, gap, direction in sorted(live, key=lambda x: x[2]):
+            sym = "▲" if direction == "leads" else "▼"
+            parts.append(
+                f'<span class="ss-pf-item">'
+                f'<span class="ss-pf-name">{n2}</span> '
+                f'<span class="ss-pf-gap">{sym} {gap:.2f} PF</span>'
+                f'</span>'
+            )
+        return (
+            '<div class="ss-pf-row">'
+            '<span class="ss-pf-label">PF tiebreakers in play:</span> '
+            + " ".join(parts) + "</div>"
+        )
+
+    # ── Render one team card ──────────────────────────────────────────────────
+    def _render_team(name, rank):
+        d       = _BASE[name]
+        my_m    = next(m for m in _MATCHUPS if name in m)
+        opp     = my_m[1] if my_m[0] == name else my_m[0]
+        opp_rec = f"{_BASE[opp]['wins']}-{_BASE[opp]['losses']}"
+
+        def _panel(wins_game):
+            new_w = d["wins"] + (1 if wins_game else 0)
+            new_l = d["losses"] + (0 if wins_game else 1)
+            rec_s = f"{new_w}-{new_l}"
+            head_cls = "ss-head-win" if wins_game else "ss-head-loss"
+            head_lbl = f"WIN &rarr; {rec_s}" if wins_game else f"LOSS &rarr; {rec_s}"
+
+            groups  = _enum_scenarios(name, wins_game)
+            sorted_groups = sorted(groups.items())
+
+            # If too many distinct seed groups (complex scenario), collapse to range summary
+            _COMPLEX_THRESHOLD = 6
+            if len(sorted_groups) > _COMPLEX_THRESHOLD:
+                g_min = sorted_groups[0][0][0]
+                g_max = sorted_groups[-1][0][1]
+                # Find conditions for best and worst case
+                best_entries = sorted_groups[0][1]
+                worst_entries = sorted_groups[-1][1]
+                best_cond = _conditions(name, best_entries)
+                worst_cond = _conditions(name, worst_entries)
+                # Classification for overall range badge
+                in_p  = g_max <= _TOP
+                cross = g_min <= _TOP < g_max
+                elim  = g_min > _TOP
+                badge_cls = ("ss-b-in" if in_p else
+                             "ss-b-cross" if cross else "ss-b-out")
+                lbl = (f"{_fmt_seed(g_min)}–{_fmt_seed(g_max)}" if g_min != g_max
+                       else _fmt_seed(g_min))
+                rows_html = [
+                    f'<div class="ss-row">'
+                    f'<span class="ss-badge {badge_cls}">{lbl} range</span>'
+                    f'<div class="ss-desc ss-range-summary">'
+                    f'<span class="ss-cl ss-range-line">'
+                    f'<strong>Best:</strong> {_fmt_seed(g_min)} if '
+                    + re.sub(r'<[^>]+>', '', best_cond).strip().replace("No other conditions — guaranteed.", "all results favorable")
+                    + f'</span>'
+                    f'<span class="ss-cl ss-range-line">'
+                    f'<strong>Worst:</strong> {_fmt_seed(g_max)} if '
+                    + re.sub(r'<[^>]+>', '', worst_cond).strip().replace("No other conditions — guaranteed.", "all results unfavorable")
+                    + f'</span>'
+                    f'</div></div>'
+                ]
+            else:
+                rows_html = []
+                for (smin, smax), entries in sorted_groups:
+                    in_p  = smax <= _TOP
+                    cross = smin <= _TOP < smax
+                    elim  = smin > _TOP
+                    badge_cls = ("ss-b-in" if in_p else
+                                 "ss-b-cross" if cross else "ss-b-out")
+                    lbl = _fmt_seed(smin) if smin == smax else f"{_fmt_seed(smin)}–{_fmt_seed(smax)}"
+                    cond = _conditions(name, entries)
+                    rows_html.append(
+                        f'<div class="ss-row">'
+                        f'<span class="ss-badge {badge_cls}">{lbl}</span>'
+                        f'<div class="ss-desc">{cond}</div>'
+                        f'</div>'
+                    )
+
+            pf_html = _pf_note(name, wins_game)
+            return (
+                f'<div class="ss-panel">'
+                f'<div class="ss-panel-head {head_cls}">{head_lbl}</div>'
+                + "".join(rows_html)
+                + pf_html
+                + "</div>"
+            )
+
+        pf_str = f"{d['pf']:,.2f}"
+        return (
+            f'<div class="ss-card" id="ss-{name.lower().replace(" ","-").replace("\'","")}"> '
+            f'<div class="ss-card-head">'
+            f'<span class="ss-rank">#{rank}</span>'
+            f'<span class="ss-name">{name}</span>'
+            f'<span class="ss-meta">{d["wins"]}-{d["losses"]} &middot; {pf_str} PF</span>'
+            f'<span class="ss-opp">Week 14 vs {opp} ({opp_rec})</span>'
+            f'</div>'
+            f'<div class="ss-panels">'
+            + _panel(True) + _panel(False) +
+            f'</div></div>'
+        )
+
+    # ── CSS ───────────────────────────────────────────────────────────────────
+    css = """
+<style>
+.ss-wrap{max-width:1100px;margin:3.5rem auto 0;padding-top:2rem;
+         border-top:1px solid var(--border)}
+.ss-wrap h2{font-size:1.5rem;font-weight:800;margin-bottom:.4rem}
+.ss-wrap .ss-subtitle{color:var(--muted);font-size:.875rem;margin-bottom:1.75rem;
+                       line-height:1.6}
+.ss-card{background:var(--surface);border:1px solid var(--border);
+         border-radius:10px;overflow:hidden;margin-bottom:1.25rem}
+.ss-card-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+              padding:.7rem 1rem;background:rgba(255,255,255,.03);
+              border-bottom:1px solid var(--border);font-size:.8rem}
+.ss-rank{font-weight:800;color:var(--muted);min-width:1.4rem}
+.ss-name{font-weight:700;font-size:.95rem;color:var(--text);flex:1 1 auto}
+.ss-meta{color:var(--muted)}
+.ss-opp{color:var(--accent);margin-left:auto}
+.ss-panels{display:grid;grid-template-columns:1fr 1fr}
+.ss-panel{padding:.75rem 1rem}
+.ss-panel:first-child{border-right:1px solid var(--border)}
+.ss-panel-head{font-weight:700;font-size:.82rem;padding:.3rem .6rem;
+               border-radius:5px;margin-bottom:.6rem;display:inline-block}
+.ss-head-win{background:rgba(63,185,80,.13);color:#3fb950}
+.ss-head-loss{background:rgba(248,81,73,.12);color:#f85149}
+.ss-row{display:flex;align-items:flex-start;gap:.6rem;
+        padding:.35rem 0;border-top:1px solid rgba(255,255,255,.045)}
+.ss-row:first-of-type{border-top:none}
+.ss-badge{flex-shrink:0;font-weight:700;font-size:.72rem;padding:2px 7px;
+          border-radius:4px;margin-top:1px;white-space:nowrap}
+.ss-b-in  {background:rgba(63,185,80,.14);color:#3fb950;
+           border:1px solid rgba(63,185,80,.3)}
+.ss-b-out {background:rgba(248,81,73,.1);color:#f85149;
+           border:1px solid rgba(248,81,73,.2)}
+.ss-b-cross{background:rgba(255,167,56,.12);color:#ffa738;
+            border:1px solid rgba(255,167,56,.3)}
+.ss-desc{font-size:.78rem;line-height:1.55;color:var(--text)}
+.ss-cl{display:block}
+.ss-pf-row{margin-top:.5rem;font-size:.72rem;color:var(--muted);
+           display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.ss-pf-label{font-weight:600}
+.ss-pf-item{background:rgba(255,255,255,.05);border-radius:3px;
+            padding:1px 5px;white-space:nowrap}
+.ss-pf-name{color:var(--text)}
+.ss-pf-gap{color:#ffa738;font-weight:600}
+.ss-and{color:var(--muted);font-size:.7rem;font-style:italic}
+.ss-or{color:var(--muted);font-size:.7rem;font-style:italic;padding:0 .2rem}
+.ss-range-line{margin-bottom:.15rem}
+.ss-range-summary .ss-range-line strong{color:var(--accent)}
+</style>"""
+
+    # ── Assemble ──────────────────────────────────────────────────────────────
+    cards = "".join(_render_team(n, i + 1) for i, n in enumerate(_ORDER))
+    return (
+        css
+        + '<div class="ss-wrap">'
+        + '<h2>Week 14 Playoff Seeding Scenarios</h2>'
+        + '<p class="ss-subtitle">'
+        + "Each team\u2019s possible playoff seeds heading into the final regular-season week. "
+        + "Seed ranges account for all combinations of other game outcomes "
+        + "and PF tiebreaker uncertainty (gaps under 100 PF are considered reversible). "
+        + "Orange badges span the playoff cutoff line (seed 6/7). "
+        + "Nobody is locked in to a win regardless of record or points."
+        + "</p>"
+        + cards
+        + "</div>"
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
