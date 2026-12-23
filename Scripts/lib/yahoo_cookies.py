@@ -243,6 +243,31 @@ def get_weekly_matchups(
     return matchups
 
 
+def get_team_week_points(
+    session: YahooCookieSession, game_key: str, league_id: str,
+    team_id: str, week: int,
+) -> dict:
+    """Return {team_id, team_name, score} for one team's week, matchup or not.
+
+    Used for playoff bye weeks, when a team has no scoreboard entry but Yahoo
+    still tallies its starters.  score is None if Yahoo reports no points.
+    """
+    url = f"{_BASE}/team/{game_key}.l.{league_id}.t.{team_id}/stats;type=week;week={week}"
+    data = session.get(url)
+    td = data["fantasy_content"]["team"]
+    name = ""
+    for item in td[0]:
+        if isinstance(item, dict) and "name" in item:
+            name = item["name"]
+    stats = td[1] if len(td) > 1 else {}
+    total = (stats.get("team_points") or {}).get("total")
+    return {
+        "team_id":   str(team_id),
+        "team_name": name,
+        "score":     float(total) if total not in (None, "") else None,
+    }
+
+
 BENCH_POSITIONS = {"BN", "IR"}
 
 

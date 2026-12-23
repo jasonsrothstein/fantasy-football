@@ -99,12 +99,15 @@ def fetch_settings(oauth, game_key: str, league_id: str,
 
     log.info("Fetching scoring settings …")
     rules = yahoo.get_scoring_settings(oauth, game_key, league_id)
+    previous = _load(p) if p.exists() else {}
     meta  = {
         "season":    season,
         "game_key":  game_key,
         "league_id": league_id,
         "rules":     rules,
     }
+    if "playoff_start_week" in previous:
+        meta["playoff_start_week"] = previous["playoff_start_week"]
     _save(p, meta)
     log.info("Saved settings → %s", p)
     return meta
@@ -132,6 +135,48 @@ def fetch_matchups(oauth, game_key: str, league_id: str,
     _save(p, all_matchups)
     log.info("Saved matchups → %s", p)
     return all_matchups
+
+
+def byes_path(season: int) -> Path:
+    return data_root(season) / "byes.json"
+
+
+def fetch_byes(oauth, game_key: str, league_id: str, season: int,
+               weeks: list, num_teams: int, all_matchups: dict, skip: bool) -> dict:
+    """Record the score of every team absent from a week's scoreboard
+    (playoff byes / eliminated teams) in byes.json as
+    { week: [{team_id, team_name, score}, ...] }.  Weeks with no byes are omitted.
+    """
+    p = byes_path(season)
+    all_byes = _load(p) if p.exists() else {}
+
+    for week in weeks:
+        if skip and str(week) in all_byes:
+            continue
+        playing = set()
+        for m in all_matchups.get(str(week), []):
+            playing |= {str(m["team1_id"]), str(m["team2_id"])}
+        if not playing:
+            continue
+        idle = [str(t) for t in range(1, num_teams + 1) if str(t) not in playing]
+        if not idle:
+            continue
+        entries = []
+        for tid in idle:
+            try:
+                entries.append(yahoo.get_team_week_points(oauth, game_key, league_id, tid, week))
+            except Exception as exc:
+                log.warning("  Bye score wk%02d t%s FAILED: %s", week, tid, exc)
+                entries.append({"team_id": tid, "team_name": "", "score": None})
+            time.sleep(YAHOO_SLEEP)
+        all_byes[str(week)] = entries
+        log.info("  Week %2d byes: %s", week,
+                 ", ".join(f"{e['team_name'] or e['team_id']} ({e['score']})" for e in entries))
+
+    if all_byes:
+        _save(p, all_byes)
+        log.info("Saved byes → %s", p)
+    return all_byes
 
 
 def fetch_rosters(oauth, game_key: str, league_id: str,
@@ -360,7 +405,9 @@ def main() -> None:
         log.info("NFL game key for %d: %s", args.season, game_key)
 
         fetch_settings(oauth, game_key, args.league, args.season, skip)
-        fetch_matchups(oauth, game_key, args.league, args.season, weeks, skip)
+        all_matchups = fetch_matchups(oauth, game_key, args.league, args.season, weeks, skip)
+        fetch_byes(oauth, game_key, args.league, args.season, weeks,
+                   args.teams, all_matchups, skip)
 
         # Fetch team logo URLs (once per season, not per-week)
         logos_p = Path(f"Data/{args.season}/team_logos.json")

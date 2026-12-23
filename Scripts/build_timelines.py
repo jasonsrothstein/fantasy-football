@@ -940,6 +940,24 @@ def build_week_timeline(season: int, week: int, scoring_rules: dict,
         log.info("  %-26s  %5.1f  vs  %-26s  %5.1f  →  %s",
                  t1_name, final1, t2_name, final2, winner)
 
+    # Teams without a matchup this week (playoff byes / eliminated teams).
+    # Only shown when Yahoo's official score is known for every one of them.
+    bye_list: list = []
+    bye_entries = load_byes(season).get(str(week), [])
+    if bye_entries and all(b.get("score") is not None for b in bye_entries):
+        for b in bye_entries:
+            tid  = str(b["team_id"])
+            name = b.get("team_name") or rosters.get(tid, {}).get("team_name", "")
+            pts  = cumulative_pts(tid)
+            bye_list.append({
+                "team":       name,
+                "logo":       team_logos.get(tid, ""),
+                "final":      b["score"],
+                "pts":        pts,
+                "td_markers": _make_td_markers(tid, pts),
+            })
+            log.info("  %-26s  %5.1f  (bye)", name, b["score"])
+
     # Date range string
     try:
         lo = datetime.strptime(week_start, "%Y-%m-%d")
@@ -967,6 +985,16 @@ def build_week_timeline(season: int, week: int, scoring_rules: dict,
             standings_history[str(hist_wk)] = hist
         except Exception as _he:
             log.warning("  standings_history: could not compute week %d: %s", hist_wk, _he)
+
+    # Playoff weeks: replace the (frozen) record/PF rank with the hard-coded order.
+    reg_end = regular_season_end_week(season)
+    rank_weeks = [w for w in range(1, min(week, reg_end) + 1) if str(w) in standings_history]
+    rank_weeks += apply_playoff_ranks(standings_history, season, reg_end, load_byes(season))
+    # The table's `#` column follows the same hard-coded order.
+    if week > reg_end and week in rank_weeks:
+        pr_by_team = {r["team_name"]: r["rank"] for r in standings_history[str(week)]}
+        for row in standings:
+            row["playoff_rank"] = pr_by_team[row["team_name"]]
 
     # ── Collect per-player scores for this week and save to disk ──────────────
     try:
@@ -1002,6 +1030,9 @@ def build_week_timeline(season: int, week: int, scoring_rules: dict,
         "times":              times_iso,
         "vertical_idx":       None,
         "matchups":           matchup_list,
+        "byes":               bye_list,
+        "regular_season_end": reg_end,
+        "rank_weeks":         rank_weeks,
         "standings":          standings,
         "standings_history":  standings_history,
         "team_colors":        team_colors,
@@ -1337,6 +1368,74 @@ def build_player_leaderboard(season: int, week: int) -> dict:
     return result
 
 
+def regular_season_end_week(season: int) -> int:
+    """Last regular-season week (playoff_start_week − 1 from settings.json)."""
+    p = data_root(season) / "settings.json"
+    settings = _load(p) if p.exists() else {}
+    return int(settings.get("playoff_start_week", 99)) - 1
+
+
+def load_playoff_standings(season: int) -> dict:
+    """Return playoff_standings.json: {week_str: [team names, rank 1 first]}.
+
+    Hand-maintained after each playoff week; these ranks replace the
+    record/PF ordering, which is frozen once the regular season ends.
+    """
+    p = data_root(season) / "playoff_standings.json"
+    return _load(p) if p.exists() else {}
+
+
+def apply_playoff_ranks(history: dict, season: int, reg_end: int,
+                        byes: dict) -> list:
+    """Overwrite `rank` in standings_history for playoff weeks with the
+    hard-coded order, warning on anything that breaks the bracket rules.
+    Returns the list of playoff weeks that have hard-coded ranks (weeks
+    without one keep their frozen rank and are left off the rank chart).
+    """
+    order_by_week = load_playoff_standings(season)
+    ranked_weeks: list = []
+    prev_rank: dict = {r["team_name"]: r["rank"]
+                       for r in history.get(str(reg_end), [])}
+
+    for wk in sorted(int(k) for k in history if int(k) > reg_end):
+        order = order_by_week.get(str(wk))
+        rows  = history[str(wk)]
+        names = {r["team_name"] for r in rows}
+        if not order:
+            log.warning("  Week %d: no playoff_standings.json order — rank chart paused", wk)
+            continue
+        if sorted(order) != sorted(names):
+            raise SystemExit(f"playoff_standings.json week {wk}: team list does not match "
+                             f"the league's teams.\n  missing: {sorted(names - set(order))}"
+                             f"\n  unknown: {sorted(set(order) - names)}")
+        new_rank = {n: i + 1 for i, n in enumerate(order)}
+
+        # Rule checks (warnings only — the commissioner's order is authoritative)
+        half = len(order) // 2
+        for n, r in new_rank.items():
+            if prev_rank.get(n) is not None and (prev_rank[n] <= half) != (r <= half):
+                log.warning("  Week %d: %s crossed the %d/%d line (%s → %s)",
+                            wk, n, half, half + 1, prev_rank[n], r)
+        for b in byes.get(str(wk), []):
+            n = b.get("team_name")
+            if n in new_rank and prev_rank.get(n) not in (None, new_rank[n]):
+                log.warning("  Week %d: bye team %s moved %s → %s",
+                            wk, n, prev_rank[n], new_rank[n])
+
+        for r in rows:
+            r["rank"] = new_rank[r["team_name"]]
+        rows.sort(key=lambda r: r["rank"])
+        prev_rank = new_rank
+        ranked_weeks.append(wk)
+    return ranked_weeks
+
+
+def load_byes(season: int) -> dict:
+    """Return byes.json: {week_str: [{team_id, team_name, score}, ...]}."""
+    p = data_root(season) / "byes.json"
+    return _load(p) if p.exists() else {}
+
+
 def compute_standings(all_matchups: dict, through_week: int,
                       team_logos: dict, season: int) -> list:
     """
@@ -1350,46 +1449,64 @@ def compute_standings(all_matchups: dict, through_week: int,
     losses; the bottom scorer earns 0 wins and (N-1) losses; rank r
     (1=best) earns (N-r) wins and (r-1) losses.  These accumulate across
     weeks.  Sanity check: etew_wins + etew_losses == (N-1) * weeks_played.
+
+    Playoff weeks (after regular_season_end_week) only add ETEW, and only
+    when every team's score is known — bye teams' scores come from byes.json.
+    Record, PF, PA, median wins and Power Ranking stay frozen.
     """
     teams: dict = {}   # team_id -> accumulator dict
+    reg_end = regular_season_end_week(season)
+    byes    = load_byes(season)
+
+    def _team(tid: str, name: str) -> dict:
+        if tid not in teams:
+            teams[tid] = {
+                "team_id":      tid,
+                "team_name":    name,
+                "logo":         team_logos.get(tid, ""),
+                "wins":         0,
+                "losses":       0,
+                "pf":           0.0,
+                "pa":           0.0,
+                "etew_wins":    0,
+                "etew_losses":  0,
+                "median_wins":  0,
+                "median_losses": 0,
+                "bs":           None,
+            }
+        return teams[tid]
 
     for wk in range(1, through_week + 1):
         week_matchups = all_matchups.get(str(wk), [])
         if not week_matchups:
             continue
+        playoff = wk > reg_end
 
         # Collect all teams' scores this week
-        week_scores: list = []   # [(tid, name, score), ...]
+        week_scores: list = []   # [(tid, score), ...]
         for m in week_matchups:
             for side, opp in [("team1", "team2"), ("team2", "team1")]:
                 tid       = str(m[f"{side}_id"])
-                name      = m[f"{side}_name"]
                 score     = m.get(f"{side}_score") or 0.0
                 opp_score = m.get(f"{opp}_score") or 0.0
-
-                if tid not in teams:
-                    teams[tid] = {
-                        "team_id":      tid,
-                        "team_name":    name,
-                        "logo":         team_logos.get(tid, ""),
-                        "wins":         0,
-                        "losses":       0,
-                        "pf":           0.0,
-                        "pa":           0.0,
-                        "etew_wins":    0,
-                        "etew_losses":  0,
-                        "median_wins":  0,
-                        "median_losses": 0,
-                        "bs":           None,
-                    }
-                teams[tid]["pf"] += score
-                teams[tid]["pa"] += opp_score
-                if score > opp_score:
-                    teams[tid]["wins"] += 1
-                else:
-                    teams[tid]["losses"] += 1
-
+                t = _team(tid, m[f"{side}_name"])
+                if not playoff:
+                    t["pf"] += score
+                    t["pa"] += opp_score
+                    if score > opp_score:
+                        t["wins"] += 1
+                    else:
+                        t["losses"] += 1
                 week_scores.append((tid, score))
+
+        if playoff:
+            bye_entries = byes.get(str(wk), [])
+            if not bye_entries or any(b.get("score") is None for b in bye_entries):
+                log.info("  Week %d: bye-team scores unavailable — ETEW paused", wk)
+                continue
+            for b in bye_entries:
+                _team(str(b["team_id"]), b.get("team_name", ""))
+                week_scores.append((str(b["team_id"]), b["score"]))
 
         # ETEW + median wins: rank all teams by score this week (highest = rank 1)
         n = len(week_scores)
@@ -1398,6 +1515,8 @@ def compute_standings(all_matchups: dict, through_week: int,
         for rank, (tid, _score) in enumerate(week_scores, start=1):
             teams[tid]["etew_wins"]   += (n - rank)
             teams[tid]["etew_losses"] += (rank - 1)
+            if playoff:
+                continue
             if rank <= half:
                 teams[tid]["median_wins"]   += 1
             else:
@@ -1413,12 +1532,9 @@ def compute_standings(all_matchups: dict, through_week: int,
         log.info("Loaded Pickles from %s", pickles_path)
 
     for t in teams.values():
-        weekly = pickles_raw.get(t["team_name"], {})
-        total = sum(
-            v for wk_str, v in weekly.items()
-            if int(wk_str) <= through_week
-        )
-        t["bs"] = total if total > 0 else None
+        weekly = {wk_str: v for wk_str, v in pickles_raw.get(t["team_name"], {}).items()
+                  if int(wk_str) <= through_week}
+        t["bs"] = sum(weekly.values()) if weekly else None
 
 
     # Compute Power Ranking and round PF/PA

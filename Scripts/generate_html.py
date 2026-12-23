@@ -1344,7 +1344,11 @@ _HTML = """\
 
       // Returns sort value for a row given a key, higher = "better"
       function sortVal(row, key) {{
-        if (key === 'record' || key === 'rank') return row.wins * 1e6 + row.pf;
+        if (key === 'record' || key === 'rank') {{
+          // Playoffs: the hard-coded order replaces record/PF ordering.
+          if (row.playoff_rank != null) return 1e9 - row.playoff_rank;
+          return row.wins * 1e6 + row.pf;
+        }}
         if (key === 'pf')   return row.pf;
         if (key === 'pa')   return row.pa;
         if (key === 'etew') return row.etew_wins * 1e6 + row.pf;
@@ -1498,8 +1502,19 @@ _HTML = """\
       const histData = DATA.standings_history;
       if (!histData || !Object.keys(histData).length) return;
 
-      const weeks    = Object.keys(histData).map(Number).sort((a,b)=>a-b);
-      const maxWeek  = weeks[weeks.length - 1];
+      const allWeeks = Object.keys(histData).map(Number).sort((a,b)=>a-b);
+      // After the regular season only ETEW and the (hard-coded) rank keep
+      // moving; Points For / Against / Power Ranking stay frozen.
+      const regEnd    = DATA.regular_season_end || Infinity;
+      const rankWeeks = DATA.rank_weeks || allWeeks.filter(w => w <= regEnd);
+      let weeks       = allWeeks;
+      let maxWeek     = weeks[weeks.length - 1];
+      function syncWeeks() {{
+        weeks = currentMetric === 'etew'   ? allWeeks
+              : currentMetric === 'record' ? allWeeks.filter(w => rankWeeks.includes(w))
+              : allWeeks.filter(w => w <= regEnd);
+        maxWeek = weeks[weeks.length - 1];
+      }}
 
       // Consistent team order from the first week's standings (already sorted)
       const teamNames = (histData[String(weeks[0])] || []).map(r => r.team_name);
@@ -1526,6 +1541,7 @@ _HTML = """\
       const FALLBACK = new Set(['bs','team','rank']);
 
       let currentMetric = 'record';
+      syncWeeks();
       let animRAF_id    = null;
       let animTimer_id  = null;
       let animRunning   = false;
@@ -1598,6 +1614,20 @@ _HTML = """\
         const xLo  = xRange ? xRange[0] : (m.cumulative ? 0 : weeks[0]);
         const xHi  = xRange ? xRange[1] : maxWeek + 0.7;
         const tickVals = weeks.filter(w => w >= Math.ceil(xLo) && w <= Math.ceil(xHi));
+        // Playoff barriers on the rank chart (black, drawn under the rank lines):
+        //  • thick: ranks 6|7 — nobody crosses it — from the end of the regular
+        //    season to the last week with data
+        //  • thin: ranks 2|3 and 8|9 — bye teams can't move in Week 15 only
+        const shapes = [];
+        if (currentMetric === 'record' && maxWeek > regEnd) {{
+          const x0 = regEnd + 0.1;
+          const bar = (y, x1, w) => shapes.push({{
+            type:'line', xref:'x', yref:'y', x0, x1, y0:y, y1:y,
+            layer:'below', line:{{ color:'#000', width:w }} }});
+          bar(6.5, maxWeek + 0.1, 5);
+          const byeEnd = regEnd + 1 + 0.1;
+          if (maxWeek >= regEnd + 1) {{ bar(2.5, byeEnd, 3); bar(8.5, byeEnd, 3); }}
+        }}
         const yAxisExtra = yRange
           ? {{ range: yRange, autorange: false }}
           : {{ autorange: m.invert ? 'reversed' : true,
@@ -1607,6 +1637,7 @@ _HTML = """\
           margin:{{ t:10, b:48, l:56, r:_rightMargin }},
           font:{{ color:'#8b949e', family:'Segoe UI,system-ui,sans-serif', size:11 }},
           showlegend: false,
+          shapes,
           xaxis:{{ tickmode:'array', tickvals:tickVals, ticktext:tickVals.map(w=>'Week '+w),
                    gridcolor:'#2d3a4f', linecolor:'#2d3a4f',
                    range:[xLo, xHi] }},
@@ -1949,18 +1980,22 @@ _HTML = """\
           b.classList.toggle('active', Number(b.dataset.week) === wk));
       }}
 
-      // Populate week buttons (once)
-      weeks.forEach(wk => {{
-        const btn = document.createElement('button');
-        btn.className = 'lb-wbtn';
-        btn.dataset.week = wk;
-        btn.textContent = 'Wk ' + wk;
-        btn.addEventListener('click', () => {{
-          if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
-          renderBR(wk);
+      // Populate week buttons (rebuilt when the metric's week range changes)
+      function buildBRWeekBtns() {{
+        brWeekBtnsDiv.innerHTML = '';
+        weeks.forEach(wk => {{
+          const btn = document.createElement('button');
+          btn.className = 'lb-wbtn';
+          btn.dataset.week = wk;
+          btn.textContent = 'Wk ' + wk;
+          btn.addEventListener('click', () => {{
+            if (brAnimReq) {{ cancelAnimationFrame(brAnimReq); brAnimReq = null; }}
+            renderBR(wk);
+          }});
+          brWeekBtnsDiv.appendChild(btn);
         }});
-        brWeekBtnsDiv.appendChild(btn);
-      }});
+      }}
+      buildBRWeekBtns();
 
       // Compute endpoints from histData for a static week
       function endpointsForWeek(upToWeek) {{
@@ -2350,6 +2385,8 @@ _HTML = """\
         playBtn.textContent = '\u25b6 Play';
         // Pickles, team-name sort → show standings (rank)
         currentMetric = METRICS[colKey] ? colKey : 'record';
+        syncWeeks();
+        buildBRWeekBtns();
         // Reset bar race played state so switching categories always shows Play
         brPlayed = false;
         syncZoomBtn();
@@ -3020,7 +3057,25 @@ _HTML = """\
 
       const card = document.createElement('article');
       card.className = 'card';
-      card.innerHTML =
+      const header = m.bye
+        ? '<div class="card-header">' +
+            '<div class="teams">' +
+              logoImg(m.logo1 || '', m.team1) +
+              '<span class="team winner">' + esc(m.team1) + '</span>' +
+            '</div>' +
+            '<div class="score-box">' +
+              '<span class="sw">' + m.final1.toFixed(2) + '</span>' +
+            '</div>' +
+          '</div>'
+        : null;
+      card.innerHTML = header ? header +
+        '<div class="chart-wrap">' +
+          '<div class="chart-div" id="c' + idx + '"></div>' +
+          '<div class="chart-overlay" id="overlay-' + idx + '">' +
+            '<button class="play-btn" onclick="startAnim(' + idx + ')">&#9654;</button>' +
+          '</div>' +
+          '<button class="replay-btn" id="replay-' + idx + '" onclick="startAnim(' + idx + ')">&#8635; Replay</button>' +
+        '</div>' :
         '<div class="card-header">' +
           '<div class="teams">' +
             logoImg(winLogo, winTeam) +
@@ -3044,7 +3099,7 @@ _HTML = """\
         '</div>';
 
       // Inject commentary below the chart if present
-      const commentaryHtml = DATA.commentary && DATA.commentary[idx];
+      const commentaryHtml = !m.bye && DATA.commentary && DATA.commentary[idx];
       if (commentaryHtml) {{
         const cDiv = document.createElement('div');
         cDiv.className = 'commentary';
@@ -3331,6 +3386,17 @@ _HTML = """\
     // ── main render loop ───────────────────────────────────────────────────
     const grid = document.getElementById('grid');
     DATA.matchups.forEach((m, i) => {{
+      grid.appendChild(buildCard(m, i));
+      renderChart(m, i);
+    }});
+    (DATA.byes || []).forEach((b, j) => {{
+      const m = {{
+        bye: true, team1: b.team, team2: '', winner: b.team,
+        logo1: b.logo, final1: b.final, final2: 0,
+        pts1: b.pts, pts2: b.pts.map(() => null),
+        td_markers1: b.td_markers || [], td_markers2: [],
+      }};
+      const i = DATA.matchups.length + j;
       grid.appendChild(buildCard(m, i));
       renderChart(m, i);
     }});
@@ -3954,6 +4020,10 @@ def render_html(payload: dict, commentary: dict | None = None,
     for m in payload["matchups"]:
         m["logo1"] = _embed_logo(m.get("logo1", ""))
         m["logo2"] = _embed_logo(m.get("logo2", ""))
+    payload.setdefault("byes", [])
+    payload["byes"].sort(key=lambda b: b.get("final") or 0, reverse=True)
+    for b in payload["byes"]:
+        b["logo"] = _embed_logo(b.get("logo", ""))
     for row in payload.get("standings", []):
         row["logo"] = _embed_logo(row.get("logo", ""))
 
